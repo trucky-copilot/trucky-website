@@ -42,6 +42,11 @@
   --shadow-lg: 0 24px 60px rgba(74, 31, 214, 0.18);
 
   --nav-h: 72px;
+
+  /* Botón "Trucky App" del menú: lavanda con texto oscuro (igual en modo claro y oscuro). */
+  --trucky-app-lavanda: #b09fff;
+  --trucky-app-lavanda-hover: #a98bff;
+  --trucky-app-texto: #130e24;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -70,6 +75,190 @@
   --border: rgba(255, 255, 255, 0.08);
   --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
   --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   TRUCKY — Design System de Figma ("--fig-*")
+   Copiados de "Trucky — Design System.fig". Son nombres nuevos:
+   no reemplazan los colores de arriba. Cada sección los adopta
+   cuando se rediseña.
+   ============================================ */
+:root {
+  /* Primitivos */
+  --fig-white: #ffffff;
+  --fig-black: #000000;
+  --fig-brand-deep: #3b0670;
+  --fig-brand-electric: #4d13c3;
+  --fig-brand-royal: #473ca4;
+  --fig-brand-gray: #666668;
+  --fig-electric-50: #ece8fd;
+  --fig-electric-200: #bca7ff;
+  --fig-electric-300: #a98bff;
+  --fig-electric-400: #8c5bf8;
+  --fig-electric-500: #7a5ce6;
+  --fig-electric-600: #5433d8;
+  --fig-electric-700: #4d13c3;
+  --fig-night-950: #0e0a19;
+  --fig-night-900: #130e24;
+  --fig-night-850: #171138;
+  --fig-night-800: #201533;
+  --fig-night-700: #261945;
+  --fig-night-600: #2c1f54;
+  --fig-night-500: #2e284d;
+  --fig-night-400: #3b3558;
+  --fig-indigo-50: #e6e4f2;
+  --fig-indigo-100: #d1d0e0;
+  --fig-indigo-200: #bebcd4;
+  --fig-indigo-300: #a9a8c7;
+  --fig-indigo-400: #9594b6;
+  --fig-indigo-500: #817ea9;
+  --fig-indigo-600: #6e6c9b;
+  --fig-indigo-700: #5a578e;
+  --fig-indigo-800: #47437e;
+  --fig-indigo-900: #303070;
+  --fig-neutral-50: #f6f5fa;
+  --fig-neutral-100: #fafafa;
+  --fig-lime-900: #93e900;
+  --fig-lime-950: #4a7300;
+  --fig-cyan-900: #85efff;
+  --fig-cyan-975: #06606f;
+  --fig-green-50: #e3f8ec;
+  --fig-green-500: #2ecc71;
+  --fig-green-700: #16753f;
+  --fig-green-900: #173d2c;
+  --fig-amber-50: #fff6d6;
+  --fig-amber-500: #f9cc18;
+  --fig-amber-700: #835a00;
+  --fig-amber-900: #3a3020;
+  --fig-red-50: #fde8e8;
+  --fig-red-500: #f77172;
+  --fig-red-700: #be2236;
+  --fig-red-900: #3a1f2e;
+
+  /* Tipografía */
+  --fig-font-sans: "Inter", system-ui, sans-serif;
+  --fig-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fig-weight-light: 300;
+  --fig-weight-regular: 400;
+  --fig-weight-medium: 500;
+  --fig-weight-semibold: 600;
+  --fig-weight-bold: 700;
+  --fig-weight-extrabold: 800;
+  --fig-weight-black: 900;
+
+  /* Semánticos — modo claro (por defecto) */
+  --fig-bg-canvas: var(--fig-neutral-50);
+  --fig-bg-sidebar: var(--fig-white);
+  --fig-bg-surface: var(--fig-white);
+  --fig-bg-surface-raised: var(--fig-indigo-50);
+  --fig-bg-input: var(--fig-white);
+  --fig-bg-deep: var(--fig-indigo-50);
+  --fig-bg-inverse: var(--fig-night-900);
+  --fig-text-primary: var(--fig-night-900);
+  --fig-text-secondary: var(--fig-indigo-800);
+  --fig-text-muted: var(--fig-indigo-700);
+  --fig-text-accent: var(--fig-electric-700);
+  --fig-text-on-accent: var(--fig-white);
+  --fig-text-inverse: var(--fig-white);
+  --fig-text-disabled: var(--fig-indigo-300);
+  --fig-border-default: var(--fig-indigo-100);
+  --fig-border-strong: var(--fig-indigo-500);
+  --fig-border-subtle: var(--fig-indigo-50);
+  --fig-border-focus: var(--fig-electric-600);
+  --fig-action-primary: var(--fig-electric-600);
+  --fig-action-primary-hover: var(--fig-electric-700);
+  --fig-action-primary-pressed: var(--fig-brand-deep);
+  --fig-action-secondary: var(--fig-indigo-50);
+  --fig-action-secondary-hover: var(--fig-indigo-100);
+  --fig-action-disabled: var(--fig-indigo-50);
+  --fig-accent-brand: var(--fig-brand-deep);
+  --fig-accent-lime: var(--fig-lime-950);
+  --fig-accent-cyan: var(--fig-cyan-975);
+  --fig-status-success: var(--fig-green-700);
+  --fig-status-success-soft: var(--fig-green-50);
+  --fig-status-warning: var(--fig-amber-700);
+  --fig-status-warning-soft: var(--fig-amber-50);
+  --fig-status-danger: var(--fig-red-700);
+  --fig-status-danger-soft: var(--fig-red-50);
+  --fig-status-info: var(--fig-electric-600);
+  --fig-status-info-soft: var(--fig-electric-50);
+  --fig-logo-fill: var(--fig-brand-deep);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fig-bg-canvas: var(--fig-night-700);
+    --fig-bg-sidebar: var(--fig-night-900);
+    --fig-bg-surface: var(--fig-night-600);
+    --fig-bg-surface-raised: var(--fig-night-400);
+    --fig-bg-input: var(--fig-night-800);
+    --fig-bg-deep: var(--fig-night-950);
+    --fig-bg-inverse: var(--fig-white);
+    --fig-text-primary: var(--fig-white);
+    --fig-text-secondary: var(--fig-indigo-100);
+    --fig-text-muted: var(--fig-indigo-300);
+    --fig-text-accent: var(--fig-electric-200);
+    --fig-text-inverse: var(--fig-night-900);
+    --fig-text-disabled: var(--fig-indigo-700);
+    --fig-border-default: var(--fig-night-400);
+    --fig-border-strong: var(--fig-indigo-600);
+    --fig-border-subtle: var(--fig-night-500);
+    --fig-border-focus: var(--fig-electric-400);
+    --fig-action-primary-hover: var(--fig-electric-500);
+    --fig-action-primary-pressed: var(--fig-electric-700);
+    --fig-action-secondary: var(--fig-night-500);
+    --fig-action-secondary-hover: var(--fig-night-400);
+    --fig-action-disabled: var(--fig-night-500);
+    --fig-accent-brand: var(--fig-electric-700);
+    --fig-accent-lime: var(--fig-lime-900);
+    --fig-accent-cyan: var(--fig-cyan-900);
+    --fig-status-success: var(--fig-green-500);
+    --fig-status-success-soft: var(--fig-green-900);
+    --fig-status-warning: var(--fig-amber-500);
+    --fig-status-warning-soft: var(--fig-amber-900);
+    --fig-status-danger: var(--fig-red-500);
+    --fig-status-danger-soft: var(--fig-red-900);
+    --fig-status-info: var(--fig-cyan-900);
+    --fig-status-info-soft: #1e3a4a;
+    --fig-logo-fill: var(--fig-white);
+  }
+}
+
+:root[data-theme="dark"] {
+  --fig-bg-canvas: var(--fig-night-700);
+  --fig-bg-sidebar: var(--fig-night-900);
+  --fig-bg-surface: var(--fig-night-600);
+  --fig-bg-surface-raised: var(--fig-night-400);
+  --fig-bg-input: var(--fig-night-800);
+  --fig-bg-deep: var(--fig-night-950);
+  --fig-bg-inverse: var(--fig-white);
+  --fig-text-primary: var(--fig-white);
+  --fig-text-secondary: var(--fig-indigo-100);
+  --fig-text-muted: var(--fig-indigo-300);
+  --fig-text-accent: var(--fig-electric-200);
+  --fig-text-inverse: var(--fig-night-900);
+  --fig-text-disabled: var(--fig-indigo-700);
+  --fig-border-default: var(--fig-night-400);
+  --fig-border-strong: var(--fig-indigo-600);
+  --fig-border-subtle: var(--fig-night-500);
+  --fig-border-focus: var(--fig-electric-400);
+  --fig-action-primary-hover: var(--fig-electric-500);
+  --fig-action-primary-pressed: var(--fig-electric-700);
+  --fig-action-secondary: var(--fig-night-500);
+  --fig-action-secondary-hover: var(--fig-night-400);
+  --fig-action-disabled: var(--fig-night-500);
+  --fig-accent-brand: var(--fig-electric-700);
+  --fig-accent-lime: var(--fig-lime-900);
+  --fig-accent-cyan: var(--fig-cyan-900);
+  --fig-status-success: var(--fig-green-500);
+  --fig-status-success-soft: var(--fig-green-900);
+  --fig-status-warning: var(--fig-amber-500);
+  --fig-status-warning-soft: var(--fig-amber-900);
+  --fig-status-danger: var(--fig-red-500);
+  --fig-status-danger-soft: var(--fig-red-900);
+  --fig-status-info: var(--fig-cyan-900);
+  --fig-status-info-soft: #1e3a4a;
+  --fig-logo-fill: var(--fig-white);
 }
 
 * {
@@ -1498,16 +1687,92 @@ main form label input { display:block; width:100%; padding:12px; margin-top:6px;
 
 .demo-sent-notice{margin:24px 0;padding:26px;border:1px solid #9f87db;border-radius:18px;background:#25163a;line-height:1.7}.demo-sent-notice h2{font-size:24px;margin:12px 0}.demo-sent-icon{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#6130be;color:#fff;font-size:26px}.demo-sent-notice:focus{outline:2px solid #b9a2f0;outline-offset:3px}
 
-/* Menú: "Trucky App" morado (btn-primary) y "Solicitar Demo" con contorno claro. */
+/* Menú: "Trucky App" morado de Figma y "Solicitar Demo" con contorno claro. */
 .nav-demo-btn { background: rgba(255,255,255,0.06); color: #fff; border: 1.5px solid rgba(255,255,255,0.35); }
 .nav-demo-btn:hover { border-color: #fff; background: rgba(255,255,255,0.12); }
 .nav-inner { max-width: 1320px; }
 .nav-links a.link { white-space: nowrap; }
-.nav-app-short { display: none; }
 @media (max-width: 1200px) {
   .nav-links a.link { padding: 8px 10px; }
-  .nav-app-full { display: none; }
-  .nav-app-short { display: inline; }
+}
+
+/* Botón "Trucky App": halcón blanco arriba y texto debajo, sobre el morado profundo de Figma.
+   Tiene la misma altura que "Solicitar Demo" (53 px en escritorio). */
+.nav-tools { gap: 10px; }
+.nav-tools > .btn.nav-app-btn {
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  height: 53px;
+  min-width: 118px;
+  padding: 0 20px;
+  line-height: 1;
+  background: var(--fig-brand-deep);
+  color: var(--fig-white);
+  border: 0;
+}
+.nav-tools > .btn.nav-app-btn:hover { background: var(--fig-brand-electric); color: var(--fig-white); }
+.nav-app-logo { display: block; height: 22px; width: auto; }
+.nav-app-label { font-family: var(--fig-font-sans); font-size: 14px; font-weight: var(--fig-weight-semibold); letter-spacing: 0; white-space: nowrap; }
+
+/* Botón "Iniciar sesión" con la G de Google (sin sesión iniciada). */
+.nav-signin-btn {
+  display: inline-flex; align-items: center; gap: 9px;
+  height: 40px; padding: 0 8px 0 6px;
+  border-radius: 999px;
+  font-family: var(--fig-font-sans); font-size: 15px; font-weight: var(--fig-weight-medium);
+  color: #e2ddf5; white-space: nowrap; cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.nav-signin-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
+.google-g {
+  flex-shrink: 0; box-sizing: content-box;
+  width: 20px; height: 20px;
+  padding: 4px; background: #fff; border-radius: 50%;
+}
+@media (max-width: 600px), (min-width: 1080px) and (max-width: 1239px) {
+  /* Celular, y pantallas medianas donde los enlaces de secciones no dejan espacio: solo la G. */
+  .nav-signin-text { display: none; }
+  .nav-signin-btn { width: 40px; padding: 0; justify-content: center; }
+}
+@media (max-width: 600px) {
+  /* Celular: botones más compactos para que todo quepa en una línea. */
+  .nav-tools { gap: 4px; }
+  .nav-signin-btn { width: 28px; height: 36px; }
+  .google-g { padding: 3px; }
+  /* Aquí "Solicitar Demo" mide 45 px de alto: Trucky App igual. */
+  .nav-tools > .btn.nav-app-btn { height: 45px; min-width: 0; padding: 0 5px; gap: 3px; }
+  .nav-app-logo { height: 18px; }
+  .nav-app-label { font-size: 11px; }
+}
+@media (max-width: 400px) {
+  .nav-tools { gap: 3px; }
+  .nav-app-label { font-size: 10px; }
+  .nav-inner .nav-tools .lang-toggle button { padding: 8px 10px; }
+}
+@media (max-width: 380px) {
+  /* Teléfonos de 341 a 380 px (por ejemplo 360 px, muy común en Android). */
+  .nav-tools > .btn.nav-app-btn { padding: 0 4px; }
+  .nav-app-label { font-size: 9.5px; }
+  .nav-inner .nav-tools .lang-toggle button { padding: 8px 7px; }
+}
+@media (max-width: 360px) {
+  .nav-inner { padding-inline: 8px; }
+  .nav-tools { gap: 2px; }
+  .nav-logo img { max-width: 70px; }
+  .nav-tools > .btn.nav-demo-btn { padding: 12px 6px; }
+}
+@media (max-width: 350px) {
+  .nav-logo img { max-width: 62px; }
+}
+@media (max-width: 330px) {
+  /* Teléfonos muy angostos (320 px). */
+  .nav-inner .nav-tools .lang-toggle button { padding: 8px 5px; }
+}
+@media (max-width: 340px) {
+  .nav-tools > .btn.nav-app-btn { height: 41px; padding: 0 4px; }
+  .nav-app-logo { height: 16px; }
+  .nav-app-label { font-size: 9.5px; }
 }
 @media (max-width: 380px) {
   /* Teléfonos angostos: un poco menos de espacio para que todo quepa. */
@@ -1528,4 +1793,87 @@ main form label input { display:block; width:100%; padding:12px; margin-top:6px;
 @media (min-width: 1001px) and (max-width: 1100px) {
   .nav-inner { gap: 12px; }
   .nav-links a.link { padding: 8px 7px; font-size: 13px; }
+}
+
+/* ============================================
+   Menú flotante con efecto vidrio (se esconde al bajar, reaparece al subir).
+   .nav es solo el contenedor fijo (transparente); .nav-inner es la "píldora" visible.
+   ============================================ */
+:root {
+  --nav-gap: 14px;                                   /* margen arriba y a los lados */
+  --nav-offset: calc(var(--nav-gap) + var(--nav-h)); /* espacio que ocupa el menú */
+  --nav-glass-bg: rgba(16, 11, 32, 0.72);
+  --nav-glass-border: rgba(255, 255, 255, 0.14);
+  --nav-glass-shadow: 0 12px 32px rgba(48, 48, 112, 0.22), 0 2px 6px rgba(48, 48, 112, 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --nav-glass-border: rgba(255, 255, 255, 0.10);
+    --nav-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+}
+:root[data-theme="dark"] {
+  --nav-glass-border: rgba(255, 255, 255, 0.10);
+  --nav-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Al saltar a una sección desde el menú, dejar espacio para que no quede tapada. */
+html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
+
+.nav, .nav.scrolled {
+  top: var(--nav-gap);
+  left: var(--nav-gap);
+  right: var(--nav-gap);
+  background: transparent;
+  border: 0;
+  pointer-events: none;          /* solo la píldora recibe clics */
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+.nav.nav-hidden {
+  transform: translateY(calc(-100% - var(--nav-gap) - 12px));
+}
+.nav .nav-inner {
+  pointer-events: auto;
+  height: 100%;
+  max-width: 1240px;
+  padding-inline: 20px;
+  background: var(--nav-glass-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid var(--nav-glass-border);
+  border-radius: 20px;
+  box-shadow: var(--nav-glass-shadow);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav, .nav.scrolled { transition: none; }
+}
+
+/* "Solicitar Demo" corto ("Demo") en celulares angostos. */
+.nav-demo-short { display: none; }
+@media (max-width: 600px) {
+  :root { --nav-gap: 6px; }
+  .nav .nav-inner { border-radius: 16px; padding-inline: 10px; }
+}
+@media (max-width: 480px) {
+  .nav-demo-full { display: none; }
+  .nav-demo-short { display: inline; }
+}
+@media (max-width: 360px) {
+  .nav .nav-inner { padding-inline: 8px; }
+}
+.nav .nav-logo { flex-shrink: 0; } /* el logo nunca se encoge */
+@media (min-width: 1001px) {
+  /* Dentro de la píldora hay menos espacio: enlaces de secciones un poco más juntos. */
+  .nav .nav-inner { gap: 12px; }
+  .nav-links { gap: 0; }
+  .nav-links a.link { padding: 8px 9px; }
+}
+@media (min-width: 1001px) and (max-width: 1100px) {
+  .nav-links a.link { padding: 8px 6px; }
+}
+@media (min-width: 1001px) and (max-width: 1079px) {
+  /* Con el menú flotante no caben los enlaces de secciones: se ocultan como en tableta. */
+  .nav-links { display: none; }
 }
