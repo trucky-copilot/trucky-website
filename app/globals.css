@@ -47,6 +47,10 @@
   --trucky-app-lavanda: #b09fff;
   --trucky-app-lavanda-hover: #a98bff;
   --trucky-app-texto: #130e24;
+  /* Lavanda de Figma (botón "Solicitar Demo" de la portada) */
+  --fig-lavanda: #a98bff;
+  --fig-lavanda-hover: #bca7ff;
+  --fig-lavanda-texto: #130e24;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -580,23 +584,33 @@ section {
   overflow: hidden;
 }
 
+/* Capa que contiene la imagen fija y el video. Sin acercamiento animado: escalar el video
+   cuadro a cuadro hacía temblar los bordes del logo final (el video ya trae su propio movimiento). */
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+.hero-poster,
 .hero-video {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  min-width: 100%;
-  min-height: 100%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  animation: heroZoom 30s ease-in-out infinite alternate;
+  object-position: center;
+  display: block;
+}
+/* El video aparece sobre la imagen solo cuando ya se está reproduciendo (sin parpadeo). */
+.hero-video {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.hero-video.is-playing {
+  opacity: 1;
 }
 
-@keyframes heroZoom {
-  0% {
-    transform: translate(-50%, -50%) scale(1.05);
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(1.18);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .hero-video { display: none; }
 }
 
 .hero-vignette {
@@ -605,30 +619,43 @@ section {
   z-index: 1;
   background: radial-gradient(
       ellipse at center,
-      transparent 30%,
-      rgba(10, 6, 24, 0.7) 100%
+      transparent 45%,
+      rgba(10, 6, 24, 0.45) 100%
     ),
     linear-gradient(
       180deg,
       rgba(10, 6, 24, 0.35) 0%,
       transparent 25%,
       transparent 55%,
-      rgba(10, 6, 24, 0.85) 100%
+      rgba(10, 6, 24, 0.75) 100%
     );
   pointer-events: none;
 }
 
+/* Capa oscura para leer el texto: más fuerte a la izquierda, donde van el título y los botones. */
 .hero-gradient-overlay {
   position: absolute;
   inset: 0;
   z-index: 2;
   background: linear-gradient(
     90deg,
-    rgba(10, 6, 24, 0.75) 0%,
-    rgba(10, 6, 24, 0.35) 45%,
-    transparent 100%
+    rgba(10, 6, 24, 0.82) 0%,
+    rgba(10, 6, 24, 0.66) 30%,
+    rgba(10, 6, 24, 0.3) 58%,
+    rgba(10, 6, 24, 0.08) 100%
   );
   pointer-events: none;
+}
+/* En celular el texto ocupa todo el ancho: capa pareja, un poco más fuerte abajo. */
+@media (max-width: 768px) {
+  .hero-gradient-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 6, 24, 0.5) 0%,
+      rgba(10, 6, 24, 0.5) 40%,
+      rgba(10, 6, 24, 0.72) 100%
+    );
+  }
 }
 
 .hero-content {
@@ -1876,4 +1903,19 @@ html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
 @media (min-width: 1001px) and (max-width: 1079px) {
   /* Con el menú flotante no caben los enlaces de secciones: se ocultan como en tableta. */
   .nav-links { display: none; }
+}
+
+/* Portada: botón "Solicitar Demo" en lavanda de Figma (igual en modo claro y oscuro).
+   Solo este botón; el del menú y "Ver cómo funciona" no cambian. Mismo tamaño y forma. */
+.hero-cta .btn-primary {
+  background: var(--fig-lavanda);
+  color: var(--fig-lavanda-texto); /* la flecha usa el mismo color */
+}
+.hero-cta .btn-primary:hover {
+  background: var(--fig-lavanda-hover);
+  color: var(--fig-lavanda-texto);
+}
+.hero-cta .btn-primary:focus-visible {
+  outline: 2px solid var(--fig-lavanda-hover);
+  outline-offset: 3px;
 }
