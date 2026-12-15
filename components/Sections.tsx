@@ -315,28 +315,132 @@ export function WhoItsFor({ lang }: { lang: Lang }) {
 
 export function Solution({ lang }: { lang: Lang }) {
   const t = I18N[lang].solution;
+  const svg = {
+    width: 20,
+    height: 20,
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: 2,
+    strokeLinecap: "round" as const,
+    strokeLinejoin: "round" as const,
+    "aria-hidden": true
+  };
   return (
-    <section id="solution">
+    <section className="sol" id="solution">
       <div className="container-tr">
-        <div className="section-header-center">
-          <div className="section-tag">{t.tag}</div>
-          <h2 className="h2" style={{ marginTop: 20 }}>
-            {t.title_1}
-            <span className="italic-serif">{t.title_2}</span>
-            {t.title_3}
-          </h2>
-          <p className="section-sub">{t.subtitle}</p>
+        <div className="sol-head">
+          <span className="sol-eyebrow">{t.tag}</span>
+          <h2 className="sol-title">{t.title}</h2>
+          <p className="sol-lead">{t.subtitle}</p>
         </div>
-        <div className="features">
-          {t.features.map((f, i) => (
-            <div key={i} className="feature-card">
-              <div className="icon">
-                <Icon name={f.icon} width={26} height={26} />
+
+        <div className="sol-bento">
+          {/* Pieza ancha: revisión del contrato */}
+          <article className="sol-tile sol-contract">
+            <div className="sol-intro">
+              <div className="sol-tile-head">
+                <span className="sol-ico">
+                  <svg {...svg}>
+                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                    <path d="M14 3v5h5" />
+                    <path d="m9 14 2 2 4-4" />
+                  </svg>
+                </span>
+                <h3>{t.contract.title}</h3>
               </div>
-              <h3 className="h3">{f.title}</h3>
-              <p>{f.desc}</p>
+              <p>{t.contract.desc}</p>
             </div>
-          ))}
+            <div className="sol-ui sol-doc" aria-hidden="true">
+              <div className="sol-ui-top">
+                <b>{t.contract.label}</b>
+                <span>{t.contract.load}</span>
+              </div>
+              <i className="sol-line" style={{ width: "92%" }} />
+              <i className="sol-line" style={{ width: "78%" }} />
+              {t.contract.flags.map((f, i) => (
+                <div key={f.text}>
+                  <div className={`sol-flag is-${f.tone}`}>
+                    <i />
+                    {f.text}
+                    <em>{f.value}</em>
+                  </div>
+                  <i className="sol-line" style={{ width: ["86%", "70%", "88%"][i] }} />
+                </div>
+              ))}
+              <div className="sol-doc-foot">
+                <b>{t.contract.foot}</b>
+                <span>{t.contract.cta}</span>
+              </div>
+            </div>
+          </article>
+
+          {/* Precio por camión */}
+          <article className="sol-tile">
+            <div className="sol-tile-head">
+              <span className="sol-ico">
+                <svg {...svg}>
+                  <path d="M12 14l4-4" />
+                  <path d="M3.3 19a9 9 0 1 1 17.4 0" />
+                </svg>
+              </span>
+              <h3>{t.rpm.title}</h3>
+            </div>
+            <p>{t.rpm.desc}</p>
+            <div className="sol-ui sol-rpm" aria-hidden="true">
+              <div className="sol-ui-top">
+                <b>{t.rpm.truck}</b>
+                <span>{t.rpm.trip}</span>
+              </div>
+              <div className="sol-rpm-big">
+                <strong>{t.rpm.value}</strong>
+                <span>{t.rpm.per}</span>
+              </div>
+              <div className="sol-meter">
+                <i className="sol-meter-fill" />
+                <i className="sol-meter-goal" />
+              </div>
+              <div className="sol-meter-labels">
+                <span>$0</span>
+                <b>{t.rpm.goal}</b>
+              </div>
+              <div className="sol-alert">
+                <i />
+                {t.rpm.alert}
+              </div>
+            </div>
+          </article>
+
+          {/* Cada empresa en su lugar */}
+          <article className="sol-tile">
+            <div className="sol-tile-head">
+              <span className="sol-ico">
+                <svg {...svg}>
+                  <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                  <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                  <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg>
+              </span>
+              <h3>{t.companies.title}</h3>
+            </div>
+            <p>{t.companies.desc}</p>
+            <div className="sol-ui sol-emp" aria-hidden="true">
+              <div className="sol-tabs">
+                {t.companies.tabs.map((name, i) => (
+                  <span key={name} className={i === 0 ? "is-on" : undefined}>
+                    {name}
+                  </span>
+                ))}
+              </div>
+              {t.companies.trucks.map((tr) => (
+                <div key={tr.name} className="sol-truck">
+                  <span>{tr.name}</span>
+                  <b>{tr.amount}</b>
+                </div>
+              ))}
+            </div>
+          </article>
         </div>
       </div>
     </section>

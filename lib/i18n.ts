@@ -79,27 +79,41 @@ export const I18N = {
     },
     solution: {
       tag: "La solución",
-      title_1: "Tres cosas que cambian ",
-      title_2: "lo que ganas por carga.",
-      title_3: "",
+      title: "Tres cosas que cambian lo que ganas por carga.",
       subtitle: "La IA no decide por ti. Tú tienes la última palabra.",
-      features: [
-        {
-          title: "Revisa cada contrato",
-          desc: "Lee la rate confirmation y te marca cobros escondidos, accessorials que faltan y fechas mal puestas antes de firmar.",
-          icon: "map"
-        },
-        {
-          title: "Precio por camión",
-          desc: "Calcula el RPM real (millas cargadas más dead head) contra el costo por milla de ese camión. Ejemplo: USD 2.850 por 1.028 millas son USD 2,77 por milla, debajo de una meta de USD 3,00.",
-          icon: "gauge"
-        },
-        {
-          title: "Cada empresa en su lugar",
-          desc: "Cada empresa que manejas con su propio copiloto, sus camiones, conductores y brokers, y el registro de lo que generó cada camión.",
-          icon: "shield"
-        }
-      ]
+      contract: {
+        title: "Revisa cada contrato",
+        desc: "Lee la rate confirmation y te marca cobros escondidos, accessorials que faltan y fechas mal puestas, antes de firmar.",
+        label: "Rate con revisada",
+        load: "Load #50917",
+        flags: [
+          { text: "Lumper no incluido", value: "−$180", tone: "red" },
+          { text: "Fecha de pickup distinta a la acordada", value: "Dec 18", tone: "amber" },
+          { text: "Sin pago por TONU", value: "$0", tone: "red" }
+        ],
+        foot: "3 cosas para negociar antes de firmar",
+        cta: "Ver detalle"
+      },
+      rpm: {
+        title: "Precio por camión",
+        desc: "Calcula el RPM real, con millas cargadas y dead head, contra el costo por milla de cada camión.",
+        truck: "Camión 07",
+        trip: "$2,850 · 1,028 mi",
+        value: "$2.77",
+        per: "por milla",
+        goal: "Meta $3.00",
+        alert: "$0.23 por debajo de tu meta"
+      },
+      companies: {
+        title: "Cada empresa en su lugar",
+        desc: "Cada empresa con su copiloto, sus camiones, conductores y brokers, y lo que generó cada camión.",
+        tabs: ["Rodríguez", "JL Freight", "Mesa"],
+        trucks: [
+          { name: "Camión 03 · Luis M.", amount: "$6,420" },
+          { name: "Camión 07 · Ana R.", amount: "$5,980" },
+          { name: "Camión 11 · Jorge P.", amount: "$4,150" }
+        ]
+      }
     },
     how: {
       tag: "En 3 pasos",
@@ -312,27 +326,41 @@ export const I18N = {
     },
     solution: {
       tag: "The solution",
-      title_1: "Three things that change ",
-      title_2: "what you make per load.",
-      title_3: "",
+      title: "Three things that change what you make per load.",
       subtitle: "The AI never decides for you. You have the final say.",
-      features: [
-        {
-          title: "Checks every contract",
-          desc: "Reads the rate confirmation and flags hidden fees, missing accessorials and wrong dates before you sign.",
-          icon: "map"
-        },
-        {
-          title: "Prices by truck",
-          desc: "Calculates the real RPM (loaded miles plus dead head) against that truck’s cost per mile. Example: $2,850 over 1,028 miles is $2.77 a mile, below a $3.00 target.",
-          icon: "gauge"
-        },
-        {
-          title: "Every company in one place",
-          desc: "Each company you run gets its own co-pilot, trucks, drivers and brokers, plus a record of what every truck earned.",
-          icon: "shield"
-        }
-      ]
+      contract: {
+        title: "Checks every contract",
+        desc: "Reads the rate confirmation and flags hidden fees, missing accessorials and wrong dates before you sign.",
+        label: "Rate con reviewed",
+        load: "Load #50917",
+        flags: [
+          { text: "Lumper not included", value: "−$180", tone: "red" },
+          { text: "Pickup date differs from what was agreed", value: "Dec 18", tone: "amber" },
+          { text: "No TONU pay", value: "$0", tone: "red" }
+        ],
+        foot: "3 things to negotiate before you sign",
+        cta: "See details"
+      },
+      rpm: {
+        title: "Prices by truck",
+        desc: "Calculates the real RPM, with loaded miles and dead head, against each truck’s cost per mile.",
+        truck: "Truck 07",
+        trip: "$2,850 · 1,028 mi",
+        value: "$2.77",
+        per: "per mile",
+        goal: "Target $3.00",
+        alert: "$0.23 below your target"
+      },
+      companies: {
+        title: "Every company in its place",
+        desc: "Each company with its own co-pilot, trucks, drivers and brokers, plus what every truck earned.",
+        tabs: ["Rodríguez", "JL Freight", "Mesa"],
+        trucks: [
+          { name: "Truck 03 · Luis M.", amount: "$6,420" },
+          { name: "Truck 07 · Ana R.", amount: "$5,980" },
+          { name: "Truck 11 · Jorge P.", amount: "$4,150" }
+        ]
+      }
     },
     how: {
       tag: "In 3 steps",
