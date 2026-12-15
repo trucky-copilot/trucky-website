@@ -1,7 +1,7 @@
 "use client";
 
 import { PlanCheckoutButton } from "./PlanCheckoutButton";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
 import { I18N, type Lang } from "@/lib/i18n";
 
@@ -11,44 +11,224 @@ const WHO_IMAGES = [
   "/who-fleet.jpg",
 ];
 
+const PROBLEM_STEPS = 3;
+
+function RateConDoc({ step, focus }: { step: number; focus?: boolean }) {
+  // focus: marca los puntos que sigue la lupa (solo en el documento visible)
+  const f = (i: number) => (focus ? { "data-focus": i } : {});
+  return (
+    <>
+      <div className="pr-doc-head">
+        <div className="pr-broker">
+          <div className="pr-broker-mark">PR</div>
+          <div>
+            <b>PACIFIC RIDGE LOGISTICS</b>
+            <span>MC 000000 · Broker</span>
+          </div>
+        </div>
+        <div className="pr-doc-title">
+          <b>RATE CONFIRMATION</b>
+          <span>Load #48213 · 12/15/2026</span>
+        </div>
+      </div>
+      <div className="pr-route">
+        <div>
+          <div className="pr-k">Pickup</div>
+          <div className="pr-v">Dallas, TX<small>Dec 16 · 08:00</small></div>
+        </div>
+        <div>
+          <div className="pr-k">Delivery</div>
+          <div className="pr-v">Atlanta, GA<small>Dec 17 · 14:00</small></div>
+        </div>
+      </div>
+      <table className="pr-table">
+        <tbody>
+          <tr className={step === 0 ? "is-hit" : undefined}>
+            <td>Linehaul</td>
+            <td><span {...f(0)}>$1,850.00</span></td>
+          </tr>
+          <tr>
+            <td>Fuel surcharge</td>
+            <td>Included</td>
+          </tr>
+          <tr className={step === 1 ? "is-hit is-warn" : undefined}>
+            <td>Detention</td>
+            <td><span {...f(1)}>Not listed</span></td>
+          </tr>
+          <tr className="pr-total">
+            <td>Total</td>
+            <td>$1,850.00</td>
+          </tr>
+        </tbody>
+      </table>
+      <p className={`pr-terms${step === 2 ? " is-hit" : ""}`}>
+        <b>Payment terms:</b> <span {...f(2)}>Net 45 days</span> after receipt of signed POD and original invoice.
+      </p>
+      <div className="pr-fine" aria-hidden="true">
+        <div style={{ width: "96%" }} />
+        <div style={{ width: "88%" }} />
+        <div style={{ width: "70%" }} />
+      </div>
+      <div className="pr-sign">
+        <span>Carrier signature</span>
+        <span>Date</span>
+      </div>
+    </>
+  );
+}
+
 export function Problem({ lang }: { lang: Lang }) {
   const t = I18N[lang].problem;
+  const [step, setStep] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const docRef = useRef<HTMLDivElement>(null);
+  const lensRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef<HTMLDivElement>(null);
+  const posRef = useRef<{ sx: number; sy: number; dx: number; dy: number } | null>(null);
+
+  // Cambia de problema cada 5,5 s solo mientras la sección está a la vista.
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stage = stageRef.current;
+    if (!stage) return;
+    let timer: number | undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      window.clearInterval(timer);
+      if (entry.isIntersecting) {
+        timer = window.setInterval(() => setStep((s) => (s + 1) % PROBLEM_STEPS), 5500);
+      }
+    }, { threshold: 0.3 });
+    io.observe(stage);
+    return () => {
+      io.disconnect();
+      window.clearInterval(timer);
+    };
+  }, []);
+
+  // Mueve la lupa (con aumento real) hasta el problema activo.
+  useEffect(() => {
+    const stage = stageRef.current, doc = docRef.current, lens = lensRef.current, zoom = zoomRef.current;
+    if (!stage || !doc || !lens || !zoom) return;
+    let raf = 0;
+
+    const target = () => {
+      const el = doc.querySelector<HTMLElement>(`[data-focus="${step}"]`);
+      if (!el) return null;
+      const s = stage.getBoundingClientRect(), d = doc.getBoundingClientRect(), r = el.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      return { sx: cx - s.left, sy: cy - s.top, dx: cx - d.left, dy: cy - d.top };
+    };
+    const place = (p: { sx: number; sy: number; dx: number; dy: number }) => {
+      const zoomLevel = window.innerWidth <= 900 ? 1.4 : 1.75;
+      const size = lens.offsetWidth;
+      const ring = parseFloat(getComputedStyle(lens.firstElementChild as Element).borderTopWidth) || 0;
+      const inner = size - 2 * ring;
+      zoom.style.width = `${doc.offsetWidth}px`;
+      lens.style.transform = `translate(${p.sx - size / 2}px, ${p.sy - size / 2}px)`;
+      zoom.style.transform = `translate(${inner / 2 - p.dx * zoomLevel}px, ${inner / 2 - p.dy * zoomLevel}px) scale(${zoomLevel})`;
+    };
+
+    const to = target();
+    if (!to) return;
+    const from = posRef.current;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!from || reduce) {
+      posRef.current = to;
+      place(to);
+    } else {
+      const t0 = performance.now(), dur = 1400;
+      const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const tick = (now: number) => {
+        const k = ease(Math.min(1, (now - t0) / dur));
+        const p = {
+          sx: from.sx + (to.sx - from.sx) * k,
+          sy: from.sy + (to.sy - from.sy) * k,
+          dx: from.dx + (to.dx - from.dx) * k,
+          dy: from.dy + (to.dy - from.dy) * k,
+        };
+        posRef.current = p;
+        place(p);
+        if (k < 1) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    const onResize = () => {
+      cancelAnimationFrame(raf);
+      const p = target();
+      if (p) {
+        posRef.current = p;
+        place(p);
+      }
+    };
+    window.addEventListener("resize", onResize);
+    // Recalcula cuando cargan las fuentes (cambian las medidas del texto).
+    document.fonts?.ready.then(onResize);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [step, lang]);
+
   return (
     <section className="problem" id="problem">
       <div className="container-tr">
-        <div className="problem-grid">
+        <div className="pr-grid">
           <div>
-            <div className="section-tag" style={{ background: "rgba(255,255,255,0.15)", color: "white" }}>
-              {t.tag}
-            </div>
-            <h2 className="h2" style={{ marginTop: 24, color: "white" }}>
-              {t.title_1}
-              <span className="italic-serif" style={{ color: "white" }}>
-                {t.title_2}
-              </span>
-              {t.title_3}
-            </h2>
-            <ul className="problem-list">
-              {t.list.map((item, i) => (
-                <li key={i}>
-                  <Icon name="x" width={22} height={22} style={{ color: "#ff8a8a", flexShrink: 0 }} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p style={{ fontSize: "1.1rem", opacity: 0.85, marginTop: 20 }}>
-              {t.closing}
+            <span className="pr-eyebrow">{t.tag}</span>
+            <h2 className="pr-title">{t.title}</h2>
+            <p className="pr-lead">
+              {t.lead_1}
+              <strong>{t.lead_2}</strong>
             </p>
+            <div className="pr-chips">
+              {t.chips.map((c, i) => (
+                <span key={i} className={`pr-chip${step === i ? " is-on" : ""}`}>
+                  <i aria-hidden="true" />
+                  {c}
+                </span>
+              ))}
+            </div>
+            <a className="pr-link" href="#how">
+              {t.link} <span aria-hidden="true">→</span>
+            </a>
           </div>
-          <div className="problem-visual">
-            <img
-              src="/problem-stressed-driver.jpg"
-              alt={
-                lang === "es"
-                  ? "Conductor revisando documentos mientras maneja"
-                  : "Driver reviewing documents while driving"
-              }
-            />
+
+          <div className="pr-stage" ref={stageRef}>
+            <div className="pr-doc" ref={docRef} role="img" aria-label={t.doc_label}>
+              <RateConDoc step={step} focus />
+            </div>
+
+            <div className="pr-lens" ref={lensRef} aria-hidden="true">
+              <div className="pr-glass">
+                <div className="pr-zoom" ref={zoomRef}>
+                  <div className="pr-doc">
+                    <RateConDoc step={step} />
+                  </div>
+                </div>
+              </div>
+              <div className="pr-handle" />
+            </div>
+
+            <div className="pr-verdict" aria-label={t.card_label}>
+              <div className="pr-verdict-top">
+                <div className="pr-verdict-ico">
+                  <img src="/logo-trucky-halcon.png" alt="" width={240} height={165} />
+                </div>
+                <div>
+                  <b>{t.card_title}</b>
+                  <span>{t.card_sub}</span>
+                </div>
+              </div>
+              <ul>
+                {t.items.map((it, i) => (
+                  <li key={i} className={`${i === 1 ? "is-warn" : ""}${step === i ? " is-on" : ""}`}>
+                    <i aria-hidden="true" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

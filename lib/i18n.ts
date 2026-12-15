@@ -35,17 +35,16 @@ export const I18N = {
     },
     problem: {
       tag: "El problema",
-      title_1: "El broker quiere que firmes ya. ",
-      title_2: "Tú tienes tres empresas abiertas y un Excel.",
-      title_3: "",
-      list: [
-        "Un rate que no coincide con lo que cotizaste.",
-        "Detention y accessorials que faltan o están mal calculados.",
-        "Fechas de pickup o delivery que cambiaron.",
-        "Términos de pago escondidos, como Net 45 o más.",
-        "Cuando el dueño pregunta cuánto le generaste, la respuesta está en un Excel."
-      ],
-      closing: "Una cláusula que nadie leyó le costó USD 2.000 de multa a un conductor con el que hablamos."
+      title: "Lo que el broker no te dice está en la letra pequeña.",
+      lead_1: "Una tarifa distinta, un detention que no aparece o un pago a 45 días. ",
+      lead_2: "Una vez que firmas la rate con, ya no hay vuelta atrás.",
+      chips: ["Tarifa distinta", "Detention sin incluir", "Pago a 45 días"],
+      link: "Ver cómo lo revisa Trucky",
+      card_title: "Trucky revisó esta rate con",
+      card_sub: "3 problemas antes de firmar",
+      items: ["Tarifa $250 menor a lo cotizado", "Detention no incluido", "Pago a 45 días"],
+      doc_label: "Ejemplo de rate confirmation con tres problemas marcados: tarifa menor a lo cotizado, detention no incluido y pago a 45 días.",
+      card_label: "Resultado de la revisión de Trucky"
     },
     who: {
       tag: "Para quién es",
@@ -261,17 +260,16 @@ export const I18N = {
     },
     problem: {
       tag: "The problem",
-      title_1: "The broker wants you to sign now. ",
-      title_2: "You have three companies open and a spreadsheet.",
-      title_3: "",
-      list: [
-        "A rate that doesn’t match what you quoted.",
-        "Detention and accessorials that are missing or miscalculated.",
-        "Pickup or delivery dates that changed.",
-        "Hidden payment terms, like Net 45 or longer.",
-        "When an owner asks how much you made them, the answer lives in a spreadsheet."
-      ],
-      closing: "One clause nobody read cost a driver we spoke with a $2,000 fine."
+      title: "What the broker won’t tell you is in the fine print.",
+      lead_1: "A different rate, missing detention or a 45-day payment. ",
+      lead_2: "Once you sign the rate con, there’s no going back.",
+      chips: ["Rate mismatch", "Detention not included", "Net 45 payment"],
+      link: "See how Trucky reviews it",
+      card_title: "Trucky reviewed this rate con",
+      card_sub: "3 issues before you sign",
+      items: ["Rate $250 below your quote", "Detention not included", "Net 45 payment terms"],
+      doc_label: "Sample rate confirmation with three issues flagged: rate below the quote, detention not included and Net 45 payment terms.",
+      card_label: "Trucky review result"
     },
     who: {
       tag: "Who it’s for",
