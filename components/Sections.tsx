@@ -8,7 +8,7 @@ import { I18N, type Lang } from "@/lib/i18n";
 const WHO_IMAGES = [
   "/who-1-empieza.jpg",
   "/who-2-experiencia.jpg",
-  "/who-3-academia.jpg",
+  "/who-3-academia-v2.jpg",
 ];
 
 const PROBLEM_STEPS = 3;
