@@ -48,26 +48,34 @@ export const I18N = {
     },
     who: {
       tag: "Para quién es",
-      title_1: "Para el dispatcher ",
-      title_2: "que maneja varias empresas.",
-      title_3: "",
+      title: "Para el dispatcher que maneja varias empresas.",
+      lead: "Ya sea que estés empezando, que tengas diez camiones o que enseñes a otros a despachar, Trucky trabaja como tú.",
       cards: [
         {
-          role: "Dispatcher que empieza (1 a 4 camiones)",
+          badge: "1–4 camiones",
+          role: "Dispatcher que empieza",
           desc: "Un sistema listo desde tu primer carrier, sin armar nada en Excel.",
+          alt: "Dispatcher que empieza, hablando por teléfono desde su oficina en casa",
           link: ""
         },
         {
-          role: "Dispatcher con experiencia (5 a 10 camiones)",
+          badge: "5–10 camiones",
+          role: "Dispatcher con experiencia",
           desc: "Más camiones por persona, sin cotizar nunca por debajo del costo de cada uno.",
+          alt: "Dispatcher con experiencia revisando una carga en varios monitores",
           link: ""
         },
         {
+          badge: "Academias",
           role: "Academias de dispatch",
           desc: "Tus alumnos practican con cargas y contratos reales.",
+          alt: "Instructora de una academia de dispatch explicando a sus alumnos",
           link: "Conoce Trucky Academy"
         }
-      ]
+      ],
+      ui1: { title: "Tus carriers", meta: "3 activos", ready: "Listo", expiring: "Seguro vence en 12 días" },
+      ui2: { title: "Carga nueva", pays: "Paga", cost: "Tu costo · Camión 07", alert: "Paga $0.20 menos que el costo por milla de este camión." },
+      ui3: { title: "Clase #12", reviewed: "Rate con revisada", found: "3 de 3 problemas", score: "Puntaje" }
     },
     solution: {
       tag: "La solución",
@@ -273,26 +281,34 @@ export const I18N = {
     },
     who: {
       tag: "Who it’s for",
-      title_1: "For dispatchers ",
-      title_2: "who run several companies.",
-      title_3: "",
+      title: "For dispatchers who run several companies.",
+      lead: "Whether you’re just starting, running ten trucks or teaching others to dispatch, Trucky works the way you do.",
       cards: [
         {
-          role: "New dispatchers (1 to 4 trucks)",
+          badge: "1–4 trucks",
+          role: "New dispatchers",
           desc: "A ready-made system from your first carrier, no spreadsheet to build.",
+          alt: "New dispatcher on the phone in a home office",
           link: ""
         },
         {
-          role: "Experienced dispatchers (5 to 10 trucks)",
+          badge: "5–10 trucks",
+          role: "Experienced dispatchers",
           desc: "More trucks per person, and never a quote below what each truck costs to run.",
+          alt: "Experienced dispatcher reviewing a load across several monitors",
           link: ""
         },
         {
+          badge: "Academies",
           role: "Dispatcher academies",
           desc: "Your students practice with real loads and contracts.",
+          alt: "Dispatch academy instructor teaching a small class",
           link: "Meet Trucky Academy"
         }
-      ]
+      ],
+      ui1: { title: "Your carriers", meta: "3 active", ready: "Ready", expiring: "Insurance expires in 12 days" },
+      ui2: { title: "New load", pays: "Pays", cost: "Your cost · Truck 07", alert: "Pays $0.20 less than this truck’s cost per mile." },
+      ui3: { title: "Lesson #12", reviewed: "Rate con reviewed", found: "3 of 3 issues", score: "Score" }
     },
     solution: {
       tag: "The solution",

@@ -6,9 +6,9 @@ import { Icon } from "./Icons";
 import { I18N, type Lang } from "@/lib/i18n";
 
 const WHO_IMAGES = [
-  "/who-owner-op.jpg",
-  "/who-dispatcher.jpg",
-  "/who-fleet.jpg",
+  "/who-1-empieza.jpg",
+  "/who-2-experiencia.jpg",
+  "/who-3-academia.jpg",
 ];
 
 const PROBLEM_STEPS = 3;
@@ -238,31 +238,75 @@ export function Problem({ lang }: { lang: Lang }) {
 
 export function WhoItsFor({ lang }: { lang: Lang }) {
   const t = I18N[lang].who;
+  const [c1, c2, c3] = t.cards;
   return (
-    <section id="who">
+    <section className="who" id="who">
       <div className="container-tr">
-        <div className="section-header-center">
-          <div className="section-tag">{t.tag}</div>
-          <h2 className="h2" style={{ marginTop: 20 }}>
-            {t.title_1}
-            <span className="italic-serif">{t.title_2}</span>
-            {t.title_3}
-          </h2>
+        <div className="who-head">
+          <span className="who-eyebrow">{t.tag}</span>
+          <h2 className="who-title">{t.title}</h2>
+          <p className="who-lead">{t.lead}</p>
         </div>
+
         <div className="who-grid">
-          {t.cards.map((c, i) => (
-            <div key={i} className="who-card-photo">
-              <div className="who-photo-wrap">
-                <img src={WHO_IMAGES[i]} alt={c.role} />
-                <div className="who-photo-gradient" />
-                <div className="who-photo-role">{c.role}</div>
-              </div>
-              <div className="who-photo-body">
-                <p>{c.desc}</p>
-                {c.link && <a className="link" href="#academias">{c.link}</a>}
+          {/* 1 · Dispatcher que empieza */}
+          <article className="who-card">
+            <div className="who-media">
+              <img src={WHO_IMAGES[0]} alt={c1.alt} width={1400} height={1045} loading="lazy" decoding="async" />
+            </div>
+            <div className="who-ui" aria-hidden="true">
+              <div className="who-ui-top"><b>{t.ui1.title}</b><span>{t.ui1.meta}</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">Rodríguez Trucking</span><span className="who-pill is-ok">{t.ui1.ready}</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">JL Freight LLC</span><span className="who-pill is-warn">{t.ui1.expiring}</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">Mesa Transport</span><span className="who-pill is-ok">{t.ui1.ready}</span></div>
+            </div>
+            <div className="who-body">
+              <span className="who-badge">{c1.badge}</span>
+              <h3>{c1.role}</h3>
+              <p>{c1.desc}</p>
+            </div>
+          </article>
+
+          {/* 2 · Dispatcher con experiencia */}
+          <article className="who-card">
+            <div className="who-media">
+              <img src={WHO_IMAGES[1]} alt={c2.alt} width={1400} height={1045} loading="lazy" decoding="async" />
+            </div>
+            <div className="who-ui" aria-hidden="true">
+              <div className="who-ui-top"><b>{t.ui2.title}</b><span>Dallas → Atlanta</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">{t.ui2.pays}</span><span className="who-mono">$1.92 / mi</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">{t.ui2.cost}</span><span className="who-mono">$2.12 / mi</span></div>
+              <div className="who-ui-alert"><i />{t.ui2.alert}</div>
+            </div>
+            <div className="who-body">
+              <span className="who-badge">{c2.badge}</span>
+              <h3>{c2.role}</h3>
+              <p>{c2.desc}</p>
+            </div>
+          </article>
+
+          {/* 3 · Academias */}
+          <article className="who-card">
+            <div className="who-media">
+              <img src={WHO_IMAGES[2]} alt={c3.alt} width={1400} height={1045} loading="lazy" decoding="async" />
+            </div>
+            <div className="who-ui" aria-hidden="true">
+              <div className="who-ui-top"><b>{t.ui3.title}</b><span>María G.</span></div>
+              <div className="who-ui-row"><span className="who-ui-n">{t.ui3.reviewed}</span><span className="who-pill is-ok">{t.ui3.found}</span></div>
+              <div className="who-ui-row">
+                <span className="who-ui-n">{t.ui3.score}</span>
+                <span className="who-score"><span className="who-score-bar"><span /></span><b>92</b></span>
               </div>
             </div>
-          ))}
+            <div className="who-body">
+              <span className="who-badge">{c3.badge}</span>
+              <h3>{c3.role}</h3>
+              <p>{c3.desc}</p>
+              <a className="who-link" href="#academias">
+                {c3.link} <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
