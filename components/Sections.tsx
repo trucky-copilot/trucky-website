@@ -532,10 +532,10 @@ export function HowItWorks({ lang }: { lang: Lang }) {
 export function Academies({ lang, onOpenDemo }: { lang: Lang; onOpenDemo: () => void }) {
   const t = I18N[lang].academies;
   return (
-    <section id="academias">
+    <section className="academies" id="academias">
       <div className="container-tr">
         <div className="section-header-center">
-          <div className="section-tag">{t.tag}</div>
+          <span className="ac-eyebrow">{t.tag}</span>
           <h2 className="h2" style={{ marginTop: 20 }}>{t.title}</h2>
           <p className="section-sub">{t.text}</p>
           <button className="btn btn-primary btn-lg academy-cta" onClick={onOpenDemo}>

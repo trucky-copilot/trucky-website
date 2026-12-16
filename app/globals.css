@@ -3410,3 +3410,56 @@ html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
     --hw-ui-sombra: 0 1px 2px rgba(19, 14, 36, 0.06), 0 12px 28px rgba(59, 6, 112, 0.12);
   }
 }
+
+/* Sección 7 (Trucky Academy): mismo diseño de antes, con fondo alternado,
+   etiqueta con líneas a los lados (como "La solución") y botón del mismo violeta que la etiqueta. */
+.academies {
+  --ac-violeta: #ac7ddb;
+  --ac-violeta-hover: #c9a8ec;
+  --ac-btn-texto: #130e24;
+  background: #12092a;
+}
+.ac-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ac-violeta);
+}
+.ac-eyebrow::before,
+.ac-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #8955b7;
+}
+.academies .academy-cta {
+  background: var(--ac-violeta);
+  color: var(--ac-btn-texto);
+}
+.academies .academy-cta:hover {
+  background: var(--ac-violeta-hover);
+  color: var(--ac-btn-texto);
+}
+.academies .academy-cta:focus-visible {
+  outline: 2px solid var(--ac-violeta);
+  outline-offset: 3px;
+}
+:root[data-theme="light"] .academies {
+  --ac-violeta: #6f3e9e;
+  --ac-violeta-hover: #5b3a85;
+  --ac-btn-texto: #ffffff;
+  background: #f5f2fd;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .academies {
+    --ac-violeta: #6f3e9e;
+    --ac-violeta-hover: #5b3a85;
+    --ac-btn-texto: #ffffff;
+    background: #f5f2fd;
+  }
+}
