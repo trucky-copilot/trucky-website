@@ -550,41 +550,67 @@ export function Academies({ lang, onOpenDemo }: { lang: Lang; onOpenDemo: () => 
 
 export function Pricing({ lang }: { lang: Lang }) {
   const t = I18N[lang].pricing;
+  // El pago con Stripe hoy solo cobra mensual. En "Anual" el botón lleva a la demo
+  // hasta que existan los precios anuales en Stripe.
+  const [annual, setAnnual] = useState(true);
   return (
-    <section id="pricing">
+    <section className="prc" id="pricing">
       <div className="container-tr">
-        <div className="section-header-center">
-          <div className="section-tag">{t.tag}</div>
-          <h2 className="h2" style={{ marginTop: 20 }}>
-            {t.title_1}
-            <span className="italic-serif">{t.title_2}</span>
-            {t.title_3}
-          </h2>
-          <p className="section-sub">{t.subtitle}</p>
+        <div className="prc-head">
+          <h2 className="prc-title">{t.title}</h2>
+          <p className="prc-lead">{t.subtitle}</p>
         </div>
-        <div className="pricing-grid">
+        <div className="prc-bill">
+          <div className="prc-toggle" role="group" aria-label={`${t.monthly} / ${t.annual}`}>
+            <button type="button" aria-pressed={!annual} onClick={() => setAnnual(false)}>
+              {t.monthly}
+            </button>
+            <button type="button" aria-pressed={annual} onClick={() => setAnnual(true)}>
+              {t.annual} <span className="prc-pill">{t.save}</span>
+            </button>
+          </div>
+        </div>
+        <div className="prc-plans">
           {t.plans.map((p, i) => (
-            <div key={i} className={`price-card ${p.highlight ? "highlight" : ""}`}>
-              {p.badge && <div className="price-badge">{p.badge}</div>}
-              <div className="price-name">{p.name}</div>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 4 }}>
-                <span className="price-num">{p.price}</span>
-                <span className="price-period">{p.period}</span>
+            <article key={i} className={`prc-plan${p.highlight ? " is-pop" : ""}`}>
+              <div className="prc-tags">
+                {p.highlight ? <span className="prc-tag-pop">{t.popular}</span> : <span />}
+                {annual && <span className="prc-tag-save">{t.save}</span>}
               </div>
-              <div className="price-desc">{p.desc}</div>
-              <ul className="price-bullets">
+              <div className="prc-name-row">
+                <h3 className="prc-name">{p.name}</h3>
+                <span className="prc-trucks">{p.trucks}</span>
+              </div>
+              <p className="prc-desc">{p.desc}</p>
+              <div className="prc-price">
+                {annual && <s className="prc-old">{p.monthly}</s>}
+                <span className="prc-num">{annual ? p.annual : p.monthly}</span>
+                <span className="prc-per">{t.per}</span>
+              </div>
+              <p className="prc-billed">
+                {annual ? `${t.billed_annual} ${p.annual_total}` : t.billed_monthly}
+              </p>
+              <p className="prc-gift">{t.gift}</p>
+              {annual ? (
+                <a className="prc-cta" href={`/demo?lang=${lang}`}>
+                  {t.cta}
+                </a>
+              ) : (
+                <PlanCheckoutButton plan={i === 0 ? "owner_op" : "fleet"} lang={lang} label={t.cta} className="prc-cta" />
+              )}
+              <div className="prc-list-h">{p.list_title}</div>
+              <ul className="prc-list">
                 {p.bullets.map((b, j) => (
                   <li key={j}>
-                    <Icon name="check" width={15} height={15} style={{ color: p.highlight ? "white" : "var(--brand)", marginTop: 2, flexShrink: 0 }} />
+                    <Icon name="check" width={16} height={16} />
                     {b}
                   </li>
                 ))}
               </ul>
-              <PlanCheckoutButton plan={i === 0 ? "owner_op" : "fleet"} lang={lang} label={p.cta} className={`btn ${p.highlight ? "btn-primary" : "btn-ghost"} btn-block`} />
-            </div>
+            </article>
           ))}
         </div>
-        <div className="price-note">{t.free_trial}</div>
+        <p className="prc-note">{t.note}</p>
       </div>
     </section>
   );
