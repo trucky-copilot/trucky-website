@@ -3,10 +3,8 @@ export type Lang = "es" | "en";
 export const CONTACT = {
   whatsapp: "+573115533824",
   whatsapp_display: "+57 311 553 3824",
-  whatsapp_msg_es:
-    "Hola! Quiero agendar una demo del Verificador de Documentos de Trucky.",
-  whatsapp_msg_en:
-    "Hi! I'd like to book a demo of Trucky's Document Verifier.",
+  whatsapp_msg_es: "¡Hola! Quiero saber más sobre Trucky.",
+  whatsapp_msg_en: "Hi! I'd like to know more about Trucky.",
   instagram: "https://www.instagram.com/trucky.ai",
   facebook: "https://www.facebook.com/share/1FWNZG9TeT/",
   tiktok: "https://www.tiktok.com/@trucky.ia",

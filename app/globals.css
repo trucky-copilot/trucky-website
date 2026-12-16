@@ -3992,3 +3992,19 @@ html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
   .ftr-bottom { flex-direction: column; align-items: flex-start; margin-top: 40px; }
   .ftr-contact { flex-direction: column; gap: 12px; }
 }
+
+/* Sección 12 · Botón flotante con el logo oficial de WhatsApp */
+.fab-wa-logo {
+  display: block;
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.22));
+  transition: transform 0.2s ease;
+}
+.fab-wa-logo:hover { transform: translateY(-3px) scale(1.05); }
+.fab-wa-logo:focus-visible { outline: 2px solid #25d366; outline-offset: 4px; border-radius: 999px; }
+.fab-wa-logo img { width: 100%; height: 100%; display: block; }
+@media (max-width: 780px) {
+  .fab-stack { right: 16px; bottom: 16px; }
+  .fab-wa-logo { width: 52px; height: 52px; }
+}

@@ -1,6 +1,5 @@
 "use client";
 
-import { Icon } from "./Icons";
 import { CONTACT, type Lang } from "@/lib/i18n";
 
 export function FloatingActions({ lang }: { lang: Lang }) {
@@ -12,10 +11,10 @@ export function FloatingActions({ lang }: { lang: Lang }) {
         href={waHref}
         target="_blank"
         rel="noopener"
-        className="fab fab-wa"
-        aria-label="WhatsApp"
+        className="fab-wa-logo"
+        aria-label={lang === "es" ? "Escríbenos por WhatsApp" : "Message us on WhatsApp"}
       >
-        <Icon name="whatsapp" width={28} height={28} />
+        <img src="/whatsapp-logo.png" alt="" width={62} height={62} />
       </a>
     </div>
   );
