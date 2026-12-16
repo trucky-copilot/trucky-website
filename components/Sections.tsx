@@ -449,26 +449,81 @@ export function Solution({ lang }: { lang: Lang }) {
 
 export function HowItWorks({ lang }: { lang: Lang }) {
   const t = I18N[lang].how;
+  const truckImgs = ["/camion-03-flatbed.jpg", "/camion-07-dryvan.jpg", "/camion-11-reefer.jpg"];
+  const fragments = [
+    // Paso 1: elegir el camión y sus números
+    <div key="ui1" className="hw-ui">
+      <div className="hw-fleet">
+        {t.ui1.trucks.map((tr, i) => (
+          <span key={tr.name} className={`hw-truck${i === 1 ? " is-on" : ""}`}>
+            <img src={truckImgs[i]} alt={tr.alt} width={640} height={480} loading="lazy" decoding="async" />
+            <small>{tr.name}</small>
+          </span>
+        ))}
+      </div>
+      <div className="hw-ui-top">
+        <b>{t.ui1.trucks[1].name}</b>
+        <span className="hw-ok">{t.ui1.saved}</span>
+      </div>
+      <div className="hw-row">
+        <span>{t.ui1.cost}</span>
+        <b>$2.12</b>
+      </div>
+      <div className="hw-row">
+        <span>{t.ui1.goal}</span>
+        <b>$3.00 / mi</b>
+      </div>
+    </div>,
+    // Paso 2: subir la rate con o preguntar
+    <div key="ui2" className="hw-ui" aria-hidden="true">
+      <div className="hw-file">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+          <path d="M14 3v5h5" />
+        </svg>
+        <div>
+          <b>{t.ui2.file}</b>
+          <small>{t.ui2.meta}</small>
+        </div>
+      </div>
+      <div className="hw-or">{t.ui2.or}</div>
+      <div className="hw-bubble">{t.ui2.ask}</div>
+    </div>,
+    // Paso 3: el veredicto en semáforo
+    <div key="ui3" className="hw-ui" aria-hidden="true">
+      <div className="hw-lights">
+        {t.ui3.lights.map((l, i) => (
+          <span key={l} className={`hw-light is-${["g", "y", "r"][i]}${i === 1 ? " is-on" : ""}`}>
+            <i />
+            {l}
+          </span>
+        ))}
+      </div>
+      <div className="hw-verdict">
+        <b>{t.ui3.title}</b>
+        <span>
+          {t.ui3.pays} <em>$2.77</em> {t.ui3.mid} <em>$3.00</em>. {t.ui3.ask} <em>$3,085</em> {t.ui3.end}
+        </span>
+      </div>
+    </div>
+  ];
   return (
-    <section className="how" id="how">
+    <section className="hw" id="how">
       <div className="container-tr">
-        <div className="section-header-center">
-          <div className="section-tag">{t.tag}</div>
-          <h2 className="h2" style={{ marginTop: 20 }}>
-            {t.title_1}
-            <span className="italic-serif">{t.title_2}</span>
-            {t.title_3}
-          </h2>
+        <div className="hw-head">
+          <span className="hw-eyebrow">{t.tag}</span>
+          <h2 className="hw-title">{t.title}</h2>
         </div>
-        <div className="steps">
+        <ol className="hw-steps">
           {t.steps.map((s, i) => (
-            <div key={i} className="step">
-              <div className="step-num">0{i + 1}</div>
-              <h3 className="h3">{s.title}</h3>
+            <li key={s.title} className="hw-step">
+              <span className="hw-num">{i + 1}</span>
+              <h3>{s.title}</h3>
               <p>{s.desc}</p>
-            </div>
+              {fragments[i]}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

@@ -117,9 +117,7 @@ export const I18N = {
     },
     how: {
       tag: "En 3 pasos",
-      title_1: "Así de ",
-      title_2: "simple.",
-      title_3: "",
+      title: "Así de simple.",
       steps: [
         {
           title: "Configura cada camión una vez",
@@ -127,13 +125,37 @@ export const I18N = {
         },
         {
           title: "Sube la rate con o pregunta por una carga",
-          desc: "PDF, foto o captura de pantalla, o con tus palabras: ‘¿me conviene esta carga?’"
+          desc: "PDF, foto o captura de pantalla, o con tus palabras."
         },
         {
           title: "Recibe el veredicto",
           desc: "Verde, amarillo o rojo, con los números de ese camión, antes de reservar."
         }
-      ]
+      ],
+      ui1: {
+        trucks: [
+          { name: "Camión 03", alt: "Flatbed rojo" },
+          { name: "Camión 07", alt: "Dry van blanco con remolque violeta" },
+          { name: "Camión 11", alt: "Reefer azul oscuro" }
+        ],
+        saved: "✓ Guardado",
+        cost: "Costo por milla",
+        goal: "Tu meta"
+      },
+      ui2: {
+        file: "rate-con-50917.pdf",
+        meta: "Subido · 2 páginas",
+        or: "o",
+        ask: "¿Me conviene esta carga?"
+      },
+      ui3: {
+        lights: ["Sí", "Negocia", "No"],
+        title: "Negocia antes de firmar",
+        pays: "Paga",
+        mid: "por milla y tu meta es",
+        ask: "Pide",
+        end: "para llegar."
+      }
     },
     academies: {
       tag: "Trucky Academy",
@@ -364,9 +386,7 @@ export const I18N = {
     },
     how: {
       tag: "In 3 steps",
-      title_1: "It’s that ",
-      title_2: "simple.",
-      title_3: "",
+      title: "It’s that simple.",
       steps: [
         {
           title: "Set up each truck once",
@@ -374,13 +394,37 @@ export const I18N = {
         },
         {
           title: "Upload the rate con or ask about a load",
-          desc: "PDF, photo or screenshot, or in your own words: ‘Is this load worth it?’"
+          desc: "PDF, photo or screenshot, or in your own words."
         },
         {
           title: "Get the verdict",
           desc: "Green, yellow or red, based on that truck’s numbers, before you book."
         }
-      ]
+      ],
+      ui1: {
+        trucks: [
+          { name: "Truck 03", alt: "Red flatbed" },
+          { name: "Truck 07", alt: "White dry van with a violet trailer" },
+          { name: "Truck 11", alt: "Dark blue reefer" }
+        ],
+        saved: "✓ Saved",
+        cost: "Cost per mile",
+        goal: "Your target"
+      },
+      ui2: {
+        file: "rate-con-50917.pdf",
+        meta: "Uploaded · 2 pages",
+        or: "or",
+        ask: "Is this load worth it?"
+      },
+      ui3: {
+        lights: ["Yes", "Negotiate", "No"],
+        title: "Negotiate before you sign",
+        pays: "It pays",
+        mid: "a mile and your target is",
+        ask: "Ask for",
+        end: "to get there."
+      }
     },
     academies: {
       tag: "Trucky Academy",
