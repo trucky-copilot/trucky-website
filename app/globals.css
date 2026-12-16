@@ -3865,3 +3865,130 @@ html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
   .fcta-btn { width: 100%; justify-content: center; }
   .fcta-tools small { display: none; }
 }
+
+/* Sección 11 · Pie de página: logo visible en claro y oscuro, columnas ordenadas */
+.ftr {
+  --ftr-bg: #0a0618;
+  --ftr-borde: rgba(172, 125, 219, 0.14);
+  --ftr-titulo: #ffffff;
+  --ftr-texto: #d1d0e0;
+  --ftr-suave: #a9a8c7;
+  --ftr-acento: #ac7ddb;
+  --ftr-chip: rgba(172, 125, 219, 0.08);
+  --ftr-chip-borde: rgba(172, 125, 219, 0.2);
+  --ftr-chip-texto: #c9a8ec;
+  background: var(--ftr-bg);
+  border-top: 1px solid var(--ftr-borde);
+  padding: 64px 0 32px;
+}
+:root[data-theme="light"] .ftr {
+  --ftr-bg: #ffffff;
+  --ftr-borde: #e6e4f2;
+  --ftr-titulo: #130e24;
+  --ftr-texto: #4a4766;
+  --ftr-suave: #6b6890;
+  --ftr-acento: #6f3e9e;
+  --ftr-chip: #f5f2fd;
+  --ftr-chip-borde: #e6e4f2;
+  --ftr-chip-texto: #6f3e9e;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .ftr {
+    --ftr-bg: #ffffff;
+    --ftr-borde: #e6e4f2;
+    --ftr-titulo: #130e24;
+    --ftr-texto: #4a4766;
+    --ftr-suave: #6b6890;
+    --ftr-acento: #6f3e9e;
+    --ftr-chip: #f5f2fd;
+    --ftr-chip-borde: #e6e4f2;
+    --ftr-chip-texto: #6f3e9e;
+  }
+}
+.ftr-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+.ftr-logo { display: inline-block; }
+.ftr-logo img { height: 28px; width: auto; display: block; }
+.ftr-logo-claro { display: none !important; }
+:root[data-theme="light"] .ftr-logo-claro { display: block !important; }
+:root[data-theme="light"] .ftr-logo-oscuro { display: none !important; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .ftr-logo-claro { display: block !important; }
+  :root:not([data-theme="dark"]) .ftr-logo-oscuro { display: none !important; }
+}
+.ftr-tag {
+  margin: 16px 0 22px;
+  max-width: 300px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ftr-texto);
+}
+.ftr-socials { display: flex; gap: 10px; }
+.ftr-socials a {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ftr-chip);
+  border: 1px solid var(--ftr-chip-borde);
+  color: var(--ftr-chip-texto);
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.ftr-socials a:hover {
+  background: var(--ftr-acento);
+  border-color: var(--ftr-acento);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.ftr-col h5 {
+  margin: 4px 0 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ftr-suave);
+}
+.ftr-col a {
+  display: block;
+  padding: 6px 0;
+  font-size: 14.5px;
+  color: var(--ftr-titulo);
+  transition: color 0.2s;
+}
+.ftr-col a:hover { color: var(--ftr-acento); }
+.ftr-bottom {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ftr-borde);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--ftr-suave);
+}
+.ftr-contact { display: flex; gap: 22px; flex-wrap: wrap; }
+.ftr-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ftr-texto);
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+.ftr-contact a svg { color: var(--ftr-acento); flex: none; }
+.ftr-contact a:hover { color: var(--ftr-acento); }
+@media (max-width: 780px) {
+  /* Espacio abajo para que el botón flotante de WhatsApp no tape el contacto */
+  .ftr { padding: 48px 0 104px; }
+  .ftr-grid { grid-template-columns: 1fr 1fr; gap: 36px 24px; }
+  .ftr-brand { grid-column: 1 / -1; }
+  .ftr-bottom { flex-direction: column; align-items: flex-start; margin-top: 40px; }
+  .ftr-contact { flex-direction: column; gap: 12px; }
+}
