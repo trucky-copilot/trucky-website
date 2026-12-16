@@ -216,9 +216,10 @@ export const I18N = {
       note: "Precios en dólares (USD)."
     },
     faq: {
-      tag: "Preguntas frecuentes",
-      title: "¿Aún tienes dudas?",
-      subtitle: "Si no está aquí, escríbenos por WhatsApp.",
+      title: "Preguntas frecuentes",
+      subtitle: "Todo lo que necesitas saber antes de empezar con Trucky.",
+      more: "¿No encuentras tu respuesta?",
+      wa: "Escríbenos por WhatsApp",
       items: [
         {
           q: "¿Qué documentos puedo revisar?",
@@ -495,9 +496,10 @@ export const I18N = {
       note: "Prices in US dollars (USD)."
     },
     faq: {
-      tag: "FAQ",
-      title: "Still have questions?",
-      subtitle: "If it’s not here, message us on WhatsApp.",
+      title: "FAQ",
+      subtitle: "Everything you need to know before getting started with Trucky.",
+      more: "Can’t find your answer?",
+      wa: "Message us on WhatsApp",
       items: [
         {
           q: "What documents can I check?",

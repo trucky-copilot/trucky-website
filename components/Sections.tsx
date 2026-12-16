@@ -3,7 +3,7 @@
 import { PlanCheckoutButton } from "./PlanCheckoutButton";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
-import { I18N, type Lang } from "@/lib/i18n";
+import { CONTACT, I18N, type Lang } from "@/lib/i18n";
 
 const WHO_IMAGES = [
   "/who-1-empieza.jpg",
@@ -619,37 +619,51 @@ export function Pricing({ lang }: { lang: Lang }) {
 export function FAQ({ lang }: { lang: Lang }) {
   const t = I18N[lang].faq;
   const [open, setOpen] = useState(0);
+  const msg = lang === "es" ? CONTACT.whatsapp_msg_es : CONTACT.whatsapp_msg_en;
+  const waHref = `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(msg)}`;
   return (
-    <section className="faq" id="faq">
+    <section className="fq" id="faq">
       <div className="container-tr">
-        <div className="faq-inner">
-          <div>
-            <div className="section-tag">{t.tag}</div>
-            <h2 className="h2" style={{ marginTop: 20 }}>
-              {t.title}
-            </h2>
-            <p className="section-sub" style={{ marginLeft: 0 }}>
-              {t.subtitle}
-            </p>
-          </div>
-          <div>
-            {t.items.map((item, i) => (
-              <div
-                key={i}
-                className={`faq-item ${open === i ? "open" : ""}`}
-                onClick={() => setOpen(open === i ? -1 : i)}
-              >
-                <div className="faq-q">
+        <div className="fq-head">
+          <h2 className="fq-title">{t.title}</h2>
+          <p className="fq-lead">{t.subtitle}</p>
+        </div>
+        <div className="fq-list">
+          {t.items.map((item, i) => {
+            const isOpen = open === i;
+            return (
+              <div key={i} className={`fq-item${isOpen ? " is-open" : ""}`}>
+                <button
+                  type="button"
+                  className="fq-q"
+                  id={`fq-q-${i}`}
+                  aria-expanded={isOpen}
+                  aria-controls={`fq-a-${i}`}
+                  onClick={() => setOpen(isOpen ? -1 : i)}
+                >
                   <span>{item.q}</span>
-                  <span className="faq-toggle">{open === i ? "−" : "+"}</span>
-                </div>
-                <div className="faq-a">
-                  <div className="faq-a-inner">{item.a}</div>
+                  <span className="fq-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14">
+                      <path d="M7 1v12M1 7h12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </span>
+                </button>
+                <div className="fq-a" id={`fq-a-${i}`} role="region" aria-labelledby={`fq-q-${i}`}>
+                  <div>
+                    <p>{item.a}</p>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
+            );
+          })}
         </div>
+        <p className="fq-more">
+          {t.more}
+          <a href={waHref} target="_blank" rel="noopener">
+            <Icon name="whatsapp" width={16} height={16} />
+            {t.wa}
+          </a>
+        </p>
       </div>
     </section>
   );
