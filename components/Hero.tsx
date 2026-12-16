@@ -146,7 +146,7 @@ export function Hero({ lang, onOpenDemo }: Props) {
         <div className="container-tr">
           <h1 className="hero-title">
             {t.title_1}
-            <span className="italic-serif">{t.title_2}</span>
+            <span className="hero-title-2">{t.title_2}</span>
             {t.title_3}
           </h1>
           <p className="hero-sub">{t.subtitle}</p>
@@ -174,9 +174,12 @@ export function Hero({ lang, onOpenDemo }: Props) {
               {t.cta_secondary}
             </a>
           </div>
-          <div className="hero-microtrust">
-            <div style={{ fontSize: 14 }}>{t.microtrust}</div>
-          </div>
+          <p className="hero-microtrust">
+            <span className="hero-microtrust-check" aria-hidden="true">
+              <Icon name="check" width={11} height={11} />
+            </span>
+            {t.microtrust}
+          </p>
         </div>
       </div>
     </section>

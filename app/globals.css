@@ -600,6 +600,21 @@ section {
   object-position: center;
   display: block;
 }
+/* En computador el video se corre a la derecha (y se agranda para cubrir el borde izquierdo),
+   así el halcón del final queda al lado del texto y no detrás. */
+@media (min-width: 901px) {
+  .hero-media {
+    transform-origin: right center;
+    transform: translateX(56%) scale(1.62);
+  }
+}
+/* En celular el halcón queda más abajo, detrás de los botones, donde la capa es más oscura. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .hero-media {
+    transform-origin: center top;
+    transform: scale(1.7);
+  }
+}
 /* El video aparece sobre la imagen solo cuando ya se está reproduciendo (sin parpadeo). */
 .hero-video {
   opacity: 0;
@@ -651,9 +666,9 @@ section {
   .hero-gradient-overlay {
     background: linear-gradient(
       180deg,
-      rgba(10, 6, 24, 0.5) 0%,
-      rgba(10, 6, 24, 0.5) 40%,
-      rgba(10, 6, 24, 0.72) 100%
+      rgba(10, 6, 24, 0.55) 0%,
+      rgba(10, 6, 24, 0.7) 35%,
+      rgba(10, 6, 24, 0.78) 100%
     );
   }
 }
@@ -703,15 +718,18 @@ section {
 }
 
 .hero-title {
-  font-family: "Inter Tight", "Inter", sans-serif;
+  font-family: "Inter", sans-serif;
   font-weight: 800;
-  font-size: clamp(2.75rem, 7vw, 6.5rem);
-  letter-spacing: -0.045em;
+  font-size: clamp(2.6rem, 4.2vw, 4rem);
+  letter-spacing: -0.04em;
   line-height: 0.98;
   color: white;
   margin: 0 0 24px;
-  max-width: 14ch;
-  text-wrap: balance;
+}
+/* Segunda línea del título: misma letra, en lavanda suave. */
+.hero-title-2 {
+  display: block;
+  color: #c9b8ff;
 }
 
 .hero-title .italic-serif {
@@ -741,15 +759,24 @@ section {
 }
 
 .hero-microtrust {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.78);
+}
+.hero-microtrust-check {
+  flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 14px;
-  padding: 12px 16px 12px 12px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  justify-content: center;
+  width: 20px;
+  height: 20px;
   border-radius: 999px;
-  color: white;
+  background: rgba(169, 139, 255, 0.18);
+  color: #c9b8ff;
 }
 
 .ht-avatars {
