@@ -590,13 +590,13 @@ export function Pricing({ lang }: { lang: Lang }) {
               <p className="prc-billed">
                 {annual ? `${t.billed_annual} ${p.annual_total}` : t.billed_monthly}
               </p>
-              <p className="prc-gift">{t.gift}</p>
+              <p className="prc-gift">{p.gift}</p>
               {annual ? (
                 <a className="prc-cta" href={`/demo?lang=${lang}`}>
-                  {t.cta}
+                  {p.cta}
                 </a>
               ) : (
-                <PlanCheckoutButton plan={i === 0 ? "owner_op" : "fleet"} lang={lang} label={t.cta} className="prc-cta" />
+                <PlanCheckoutButton plan={i === 0 ? "owner_op" : "fleet"} lang={lang} label={p.cta} className="prc-cta" />
               )}
               <div className="prc-list-h">{p.list_title}</div>
               <ul className="prc-list">

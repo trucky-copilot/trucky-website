@@ -172,8 +172,6 @@ export const I18N = {
       per: "/ mes",
       billed_monthly: "Facturado cada mes",
       billed_annual: "Facturado al año:",
-      gift: "Tu primer mes es gratis",
-      cta: "Suscríbete",
       popular: "Más popular",
       plans: [
         {
@@ -183,6 +181,8 @@ export const I18N = {
           monthly: "$29",
           annual: "$17",
           annual_total: "$204",
+          gift: "",
+          cta: "Empieza tu prueba gratis de 30 días",
           list_title: "Incluye",
           bullets: [
             "Copiloto de IA por cada empresa",
@@ -200,6 +200,8 @@ export const I18N = {
           monthly: "$99",
           annual: "$59",
           annual_total: "$708",
+          gift: "Tu primer mes es gratis",
+          cta: "Suscríbete",
           list_title: "Todo lo del plan Inicial, para hasta 10 camiones",
           bullets: [
             "Copiloto de IA por cada empresa",
@@ -449,8 +451,6 @@ export const I18N = {
       per: "/ month",
       billed_monthly: "Billed monthly",
       billed_annual: "Billed annually:",
-      gift: "Your first month is free",
-      cta: "Subscribe",
       popular: "Most popular",
       plans: [
         {
@@ -460,6 +460,8 @@ export const I18N = {
           monthly: "$29",
           annual: "$17",
           annual_total: "$204",
+          gift: "",
+          cta: "Start your 30-day free trial",
           list_title: "Includes",
           bullets: [
             "An AI co-pilot for every company",
@@ -477,6 +479,8 @@ export const I18N = {
           monthly: "$99",
           annual: "$59",
           annual_total: "$708",
+          gift: "Your first month is free",
+          cta: "Subscribe",
           list_title: "Everything in Starter, for up to 10 trucks",
           bullets: [
             "An AI co-pilot for every company",
