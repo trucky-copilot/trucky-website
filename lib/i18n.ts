@@ -251,11 +251,21 @@ export const I18N = {
       ]
     },
     cta: {
-      title_1: "Pruébalo con ",
-      title_2: "una carga tuya.",
-      title_3: "",
+      eyebrow: "Solicitar demo",
+      title: "Pruébalo con una carga tuya.",
       subtitle: "Recibe el enlace por correo y explora Trucky a tu ritmo.",
-      primary: "Solicitar Demo"
+      primary: "Solicitar Demo",
+      mail_count: "1 de 24",
+      mail_subject: "¡Aquí está la demo que solicitaste!",
+      mail_folder: "Recibidos",
+      mail_to: "para mí",
+      mail_time: "10:24 (hace 1 minuto)",
+      mail_days: "Demo · 30 días",
+      mail_status: "Tu acceso está activo",
+      mail_title: "Tu demo está lista.",
+      mail_text: "Gracias por tu interés en Trucky. Tu próximo paso es explorar las herramientas para tu operación de transporte.",
+      mail_cta: "Abrir mi demo",
+      mail_note: "Inicia sesión con tu cuenta de Google ·"
     },
     footer: {
       tagline: "Tu copiloto en la carretera. Menos papeleo, más millas rodando.",
@@ -530,11 +540,21 @@ export const I18N = {
       ]
     },
     cta: {
-      title_1: "Try it with ",
-      title_2: "one of your own loads.",
-      title_3: "",
+      eyebrow: "Request a demo",
+      title: "Try it with one of your own loads.",
       subtitle: "Receive the access link by email and explore Trucky at your own pace.",
-      primary: "Request Demo"
+      primary: "Request Demo",
+      mail_count: "1 of 24",
+      mail_subject: "Here is the demo you requested!",
+      mail_folder: "Inbox",
+      mail_to: "to me",
+      mail_time: "10:24 AM (1 minute ago)",
+      mail_days: "Demo · 30 days",
+      mail_status: "Your access is active",
+      mail_title: "Your demo is ready.",
+      mail_text: "Thank you for your interest in Trucky. Your next step is to explore the tools for your transportation operation.",
+      mail_cta: "Open my demo",
+      mail_note: "Sign in with your Google account ·"
     },
     footer: {
       tagline: "Your road co-pilot. Less paperwork, more miles rolling.",

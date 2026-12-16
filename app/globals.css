@@ -3703,3 +3703,165 @@ html { scroll-padding-top: calc(var(--nav-offset) + 16px); }
     --faq-violeta: #6f3e9e;
   }
 }
+
+/* Sección 10 · Llamado final: banda violeta con el correo de la demo */
+.fcta {
+  --fcta-bg: #0a0618;
+  --fcta-borde: rgba(172, 125, 219, 0.22);
+  background: var(--fcta-bg);
+  padding: clamp(64px, 8vw, 96px) 0;
+}
+:root[data-theme="light"] .fcta {
+  --fcta-bg: #ffffff;
+  --fcta-borde: transparent;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .fcta {
+    --fcta-bg: #ffffff;
+    --fcta-borde: transparent;
+  }
+}
+.fcta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid var(--fcta-borde);
+  background: radial-gradient(120% 140% at 85% 10%, #4a2380 0%, #2a1450 38%, #130e24 75%);
+  color: #fff;
+  padding: clamp(36px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+.fcta-band::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(40% 50% at 75% 50%, rgba(169, 139, 255, 0.18), transparent 70%);
+}
+.fcta-copy { position: relative; z-index: 1; }
+.fcta-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9a8ec;
+}
+.fcta-eyebrow::before,
+.fcta-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: #ac7ddb;
+}
+.fcta-title {
+  margin: 18px 0 0;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(36px, 4.4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  color: #fff;
+  text-wrap: balance;
+}
+.fcta-sub {
+  margin: 16px 0 0;
+  max-width: 40ch;
+  font-size: 17px;
+  line-height: 1.55;
+  color: #d1d0e0;
+}
+.fcta-btn {
+  margin-top: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #a98bff;
+  color: #130e24;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.fcta-btn:hover { background: #bca7ff; }
+.fcta-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* Correo de ejemplo */
+.fcta-mail {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  color: #1f1f1f;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+  font-family: "Inter", Arial, sans-serif;
+  text-align: left;
+}
+.fcta-tools { display: flex; align-items: center; gap: 16px; padding: 10px 16px; border-bottom: 1px solid #eceaf1; color: #5f6368; }
+.fcta-tools svg { width: 16px; height: 16px; }
+.fcta-sp { flex: 1; }
+.fcta-tools small { font-size: 12px; color: #5f6368; }
+.fcta-head { padding: 12px 16px 0; }
+.fcta-subj { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 16px; font-weight: 500; color: #1f1f1f; }
+.fcta-tag { font-size: 11px; font-weight: 500; color: #444; background: #eceaf1; padding: 2px 7px; border-radius: 4px; }
+.fcta-sender { display: flex; align-items: flex-start; gap: 10px; margin-top: 10px; }
+.fcta-av { flex: none; width: 34px; height: 34px; border-radius: 999px; background: #f3eefb; display: grid; place-items: center; overflow: hidden; }
+.fcta-av img { width: 26px; height: auto; }
+.fcta-who { font-size: 13px; line-height: 1.35; color: #1f1f1f; }
+.fcta-who b { font-weight: 600; }
+.fcta-who span { color: #5f6368; font-size: 12px; }
+.fcta-when { margin-left: auto; font-size: 12px; color: #5f6368; white-space: nowrap; }
+.fcta-body { margin: 10px 12px 12px; border: 1px solid #ece7f7; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 1px 2px rgba(19, 14, 36, 0.04); }
+.fcta-logo { display: flex; align-items: center; justify-content: space-between; padding: 11px 16px; }
+.fcta-logo img { height: 18px; width: auto; display: block; }
+.fcta-pill { font-size: 11px; font-weight: 600; color: #5b3a85; background: #f3eefb; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.fcta-hero { margin: 0 10px; border-radius: 14px; overflow: hidden; background: #fff; }
+.fcta-photo { position: relative; height: 140px; background: url("/camion-correo-demo.jpg") 80% 74% / 150% auto no-repeat; }
+.fcta-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0) 82%, #fff 100%); }
+.fcta-status {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1d1d1f;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.fcta-status i { width: 7px; height: 7px; border-radius: 999px; background: #22a162; }
+.fcta-text { padding: 4px 18px 6px; text-align: center; }
+.fcta-text h4 { margin: 0; font-size: 20px; line-height: 1.12; letter-spacing: -0.035em; color: #1d1d1f; font-weight: 700; }
+.fcta-text p { margin: 8px auto 0; max-width: 34ch; font-size: 12.5px; line-height: 1.55; color: #6e6e73; }
+.fcta-mcta { padding: 14px 16px; text-align: center; }
+.fcta-mcta span { display: block; padding: 10px 18px; border-radius: 11px; background: #130e24; color: #fff; font-weight: 600; font-size: 13px; }
+.fcta-mcta small { display: block; margin-top: 7px; font-size: 11px; color: #7a7596; }
+.fcta-mcta small b { color: #5b3a85; font-weight: 600; }
+
+@media (max-width: 900px) {
+  .fcta-band { grid-template-columns: 1fr; text-align: center; }
+  .fcta-sub { margin-left: auto; margin-right: auto; }
+  .fcta-btn { width: 100%; justify-content: center; }
+  .fcta-tools small { display: none; }
+}

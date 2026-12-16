@@ -658,21 +658,59 @@ export function FAQ({ lang }: { lang: Lang }) {
 export function FinalCTA({ lang, onOpenDemo }: { lang: Lang; onOpenDemo: () => void }) {
   const t = I18N[lang].cta;
   return (
-    <section className="cta" id="contact">
+    <section className="fcta" id="contact">
       <div className="container-tr">
-        <h2 className="h2">
-          {t.title_1}
-          <span className="italic-serif" style={{ color: "white" }}>
-            {t.title_2}
-          </span>
-          {t.title_3}
-        </h2>
-        <p>{t.subtitle}</p>
-        <div style={{ display: "inline-flex", flexWrap: "wrap", gap: 12, justifyContent: "center" }}>
-          <button className="btn btn-primary btn-lg" onClick={onOpenDemo}>
-            <Icon name="calendar" width={18} height={18} />
-            {t.primary}
-          </button>
+        <div className="fcta-band">
+          <div className="fcta-copy">
+            <span className="fcta-eyebrow">{t.eyebrow}</span>
+            <h2 className="fcta-title">{t.title}</h2>
+            <p className="fcta-sub">{t.subtitle}</p>
+            <button type="button" className="fcta-btn" onClick={onOpenDemo}>
+              <Icon name="calendar" width={18} height={18} />
+              {t.primary}
+            </button>
+          </div>
+
+          {/* Vista de ejemplo del correo de la demo (decorativa) */}
+          <div className="fcta-mail" aria-hidden="true">
+            <div className="fcta-tools">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><rect x="3" y="4" width="18" height="5" rx="1" /><path d="M5 9v10h14V9M10 13h4" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14" /></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M4 4h16v16H4zM4 8l8 5 8-5" /></svg>
+              <span className="fcta-sp" />
+              <small>{t.mail_count}</small>
+            </div>
+            <div className="fcta-head">
+              <div className="fcta-subj">
+                {t.mail_subject} <span className="fcta-tag">{t.mail_folder}</span>
+              </div>
+              <div className="fcta-sender">
+                <span className="fcta-av"><img src="/logo-trucky-purple.png" alt="" /></span>
+                <div className="fcta-who"><b>Trucky</b><br /><span>{t.mail_to}</span></div>
+                <span className="fcta-when">{t.mail_time}</span>
+              </div>
+            </div>
+            <div className="fcta-body">
+              <div className="fcta-logo">
+                <img src="/trucky-email-logo-v3.png" alt="" />
+                <span className="fcta-pill">{t.mail_days}</span>
+              </div>
+              <div className="fcta-hero">
+                <div className="fcta-photo">
+                  <span className="fcta-status"><i />{t.mail_status}</span>
+                </div>
+                <div className="fcta-text">
+                  <h4>{t.mail_title}</h4>
+                  <p>{t.mail_text}</p>
+                </div>
+              </div>
+              <div className="fcta-mcta">
+                <span>{t.mail_cta}&nbsp;&nbsp;→</span>
+                <small>{t.mail_note} <b>trucky-ai.app</b></small>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
