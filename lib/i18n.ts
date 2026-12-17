@@ -162,26 +162,17 @@ export const I18N = {
       cta: "Quiero Trucky para mi academia"
     },
     pricing: {
-      title: "Precios",
-      subtitle: "Un plan por dispatcher, según cuántos camiones manejas.",
-      monthly: "Mensual",
-      annual: "Anual",
-      save: "Ahorra 40%",
-      per: "/ mes",
-      billed_monthly: "Facturado cada mes",
-      billed_annual: "Facturado al año:",
-      popular: "Más popular",
+      tag: "Precios",
+      title_1: "Un plan por dispatcher, ",
+      title_2: "según cuántos camiones manejas.",
+      title_3: "",
+      subtitle: "Precio de lanzamiento.",
       plans: [
         {
           name: "Inicial",
-          trucks: "1 a 4 camiones",
-          desc: "Para el dispatcher que empieza o maneja una flota chica.",
-          monthly: "$29",
-          annual: "$17",
-          annual_total: "$204",
-          gift: "",
-          cta: "Empieza tu prueba gratis de 30 días",
-          list_title: "Incluye",
+          price: "US$29",
+          period: "/ mes",
+          desc: "De 1 a 4 camiones",
           bullets: [
             "Copiloto de IA por cada empresa",
             "Verificador de rate confirmations",
@@ -189,18 +180,15 @@ export const I18N = {
             "Registro de cargas por camión y por empresa",
             "En español y en inglés"
           ],
-          highlight: false
+          cta: "Empezar",
+          highlight: false,
+          badge: ""
         },
         {
           name: "Crecimiento",
-          trucks: "5 a 10 camiones",
-          desc: "Para el dispatcher con experiencia que lleva varias empresas.",
-          monthly: "$99",
-          annual: "$59",
-          annual_total: "$708",
-          gift: "Tu primer mes es gratis",
-          cta: "Suscríbete",
-          list_title: "Todo lo del plan Inicial, para hasta 10 camiones",
+          price: "US$99",
+          period: "/ mes",
+          desc: "De 5 a 10 camiones",
           bullets: [
             "Copiloto de IA por cada empresa",
             "Verificador de rate confirmations",
@@ -208,10 +196,12 @@ export const I18N = {
             "Registro de cargas por camión y por empresa",
             "En español y en inglés"
           ],
-          highlight: true
+          cta: "Empezar",
+          highlight: true,
+          badge: "Más popular"
         }
       ],
-      note: "Precios en dólares (USD)."
+      free_trial: "Planes mensuales de US$29 y US$99. Solo ACADEMY en el plan US$29 incluye la primera mensualidad gratis. La demo de 15 días es independiente."
     },
     faq: {
       tag: "Preguntas frecuentes",
@@ -451,26 +441,17 @@ export const I18N = {
       cta: "Bring Trucky to my academy"
     },
     pricing: {
-      title: "Pricing",
-      subtitle: "One plan per dispatcher, based on how many trucks you run.",
-      monthly: "Monthly",
-      annual: "Annual",
-      save: "Save 40%",
-      per: "/ month",
-      billed_monthly: "Billed monthly",
-      billed_annual: "Billed annually:",
-      popular: "Most popular",
+      tag: "Pricing",
+      title_1: "One plan per dispatcher, ",
+      title_2: "based on how many trucks you run.",
+      title_3: "",
+      subtitle: "Launch pricing.",
       plans: [
         {
           name: "Starter",
-          trucks: "1 to 4 trucks",
-          desc: "For dispatchers starting out or running a small fleet.",
-          monthly: "$29",
-          annual: "$17",
-          annual_total: "$204",
-          gift: "",
-          cta: "Start your 30-day free trial",
-          list_title: "Includes",
+          price: "$29",
+          period: "/ month",
+          desc: "1 to 4 trucks",
           bullets: [
             "An AI co-pilot for every company",
             "Rate confirmation checker",
@@ -478,18 +459,15 @@ export const I18N = {
             "Load records by truck and by company",
             "English and Spanish"
           ],
-          highlight: false
+          cta: "Get started",
+          highlight: false,
+          badge: ""
         },
         {
           name: "Growth",
-          trucks: "5 to 10 trucks",
-          desc: "For experienced dispatchers running several companies.",
-          monthly: "$99",
-          annual: "$59",
-          annual_total: "$708",
-          gift: "Your first month is free",
-          cta: "Subscribe",
-          list_title: "Everything in Starter, for up to 10 trucks",
+          price: "$99",
+          period: "/ month",
+          desc: "5 to 10 trucks",
           bullets: [
             "An AI co-pilot for every company",
             "Rate confirmation checker",
@@ -497,10 +475,12 @@ export const I18N = {
             "Load records by truck and by company",
             "English and Spanish"
           ],
-          highlight: true
+          cta: "Get started",
+          highlight: true,
+          badge: "Most popular"
         }
       ],
-      note: "Prices in US dollars (USD)."
+      free_trial: "US$29 and US$99 monthly plans. Only ACADEMY on the US$29 plan includes the first monthly payment free. The 15-day demo is separate."
     },
     faq: {
       tag: "FAQ",
