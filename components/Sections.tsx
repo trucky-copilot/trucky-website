@@ -551,8 +551,8 @@ export function Academies({ lang, onOpenDemo }: { lang: Lang; onOpenDemo: () => 
 export function Pricing({ lang }: { lang: Lang }) {
   const t = I18N[lang].pricing;
   // El pago con Stripe hoy solo cobra mensual. En "Anual" el botón lleva a la demo
-  // hasta que existan los precios anuales en Stripe.
-  const [annual, setAnnual] = useState(true);
+  // hasta que existan los precios anuales en Stripe. Abre en Mensual para que el botón vaya a Stripe.
+  const [annual, setAnnual] = useState(false);
   return (
     <section className="prc" id="pricing">
       <div className="container-tr">
