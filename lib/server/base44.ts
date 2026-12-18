@@ -1,4 +1,5 @@
 import {diagnosedBase44Request} from './base44-diagnostic.mjs';
+import {backendFunctionUrl} from './backend.mjs';
 import {activationErrorCode} from './demo-activation.mjs';
 import { getToken } from "next-auth/jwt";
 import type { NextRequest } from "next/server";
@@ -19,7 +20,7 @@ export async function base44Call(name: "resolveUserOrganizations" | "createOrgan
   if (process.env.BASE44_ORGANIZATIONS_ENABLED !== "true") throw new Error("INTEGRATION_PENDING");
   const secret = process.env.TRUCKY_SERVER_SECRET;
   if (!secret) throw new Error("INTEGRATION_PENDING");
-  const {response,data:responseData} = await diagnosedBase44Request(name,()=>fetch(`https://trucky-17a283d5.base44.app/api/functions/${name}`, {
+  const {response,data:responseData} = await diagnosedBase44Request(name,()=>fetch(backendFunctionUrl(name), {
     method: "POST", redirect: "error", cache: "no-store", signal: AbortSignal.timeout(15000),
     headers: { Authorization: `Bearer ${secret}`, "Content-Type": "application/json" },
     body: JSON.stringify({ ...data, ...(name === "resolveUserOrganizations" ? { mode: process.env.STRIPE_MODE || "test" } : {}) }),

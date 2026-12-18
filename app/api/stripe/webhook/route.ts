@@ -4,6 +4,7 @@ import Stripe from "stripe";
 import { NextRequest, NextResponse } from "next/server";
 import { redisCommandFromEnv } from "@/lib/server/checkout-coordinator.mjs";
 import { stripeMode } from "@/lib/server/stripe-mode.mjs";
+import { backendFunctionUrl } from "@/lib/server/backend.mjs";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export async function POST(req: NextRequest) {
@@ -58,7 +59,7 @@ export async function POST(req: NextRequest) {
     const serverSecret = process.env.TRUCKY_SERVER_SECRET;
     if (!serverSecret) throw Error();
     writeStarted = true;
-    const result = await fetch("https://trucky-17a283d5.base44.app/api/functions/syncBillingSubscription", {
+    const result = await fetch(backendFunctionUrl("syncBillingSubscription"), {
       method: "POST", redirect: "error", signal: AbortSignal.timeout(15000),
       headers: { Authorization: `Bearer ${serverSecret}`, "Content-Type": "application/json" },
       body: JSON.stringify({ organization_id: orgId, subscription_id: sub.id, mode }),

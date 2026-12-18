@@ -3,6 +3,7 @@ import {correctedTaxPayload,safeTaxError} from '@/lib/server/customer-tax-recove
 import {academyProfile,prepareNativeAcademy,replaceLegacyAcademySession} from '@/lib/server/academy-native.mjs';
 import {resolveCheckoutTarget} from '@/lib/server/checkout-target.mjs';
 import {referralMetadata} from '@/lib/referral.mjs';
+import {backendTag} from '@/lib/server/backend.mjs';
 import { getToken } from 'next-auth/jwt';
 import {parallelCheckoutChecks,CheckoutCheckFailure} from '@/lib/server/checkout-read-checks.mjs';
 import {cachedLivePricePreflight} from '@/lib/server/live-price-preflight.mjs';
@@ -125,8 +126,8 @@ export async function POST(req: NextRequest) {
       payment_method_collection: "always",
       billing_address_collection: "required",
       tax_id_collection: { enabled: true },
-      metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral },
-      subscription_data: { metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral } },
+      metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral, ...backendTag() },
+      subscription_data: { metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral, ...backendTag() } },
       expires_at: Math.floor(attempt.createdAt / 1000) + 1800,
       success_url: "https://trucky-ai.app/",
       cancel_url: `${origin}/#pricing`,
