@@ -6,11 +6,12 @@ test('eligibility is authenticated server call and response bound to subject and
 test('backend failures, mismatches and subscriptions stop charge preparation',async()=>{for(const data of [{code:'NO'},{code:'LIVE_CHECKOUT_ELIGIBLE',organization_id:'other',google_sub:'fixture-sub',can_checkout:true}])await assert.rejects(verifyLiveCheckoutEligibility('fixture-sub','fixture-org',{env,fetcher:async()=>new Response(JSON.stringify(data))}),/LIVE_BACKEND_NOT_READY/);await assert.rejects(verifyLiveCheckoutEligibility('fixture-sub','fixture-org',{env,fetcher:async()=>new Response(JSON.stringify({code:'ALREADY_SUBSCRIBED'}),{status:409})}),/ALREADY_SUBSCRIBED/);let called=false;await assert.rejects(verifyLiveCheckoutEligibility('other','fixture-org',{env,fetcher:async()=>{called=true;return new Response('{}',{status:403});}}),/LIVE_BACKEND_NOT_READY/);assert.equal(called,true);});
 test('real monthly amounts/currency checked, not just price IDs',()=>{const p={livemode:true,active:true,currency:'usd',unit_amount:2900,type:'recurring',recurring:{interval:'month',interval_count:1},billing_scheme:'per_unit'};assert.equal(expectedLivePrice(p,'owner_op'),true);for(const other of [{...p,unit_amount:100},{...p,currency:'eur'},{...p,livemode:false}])assert.equal(expectedLivePrice(other,'owner_op'),false);});
 import {assertNoExistingLiveSubscription} from '../lib/server/live-checkout-pilot.mjs';
-test('search live subscriptions by safe org metadata including canceled and unsynced subscriptions',async()=>{
+test('search live subscriptions by safe org metadata; canceled ones allow paying again',async()=>{
  let query;
  const stripe={subscriptions:{search:async p=>{query=p;return {data:[],has_more:false};}}};
- await assertNoExistingLiveSubscription(stripe,'org_fixture');assert.deepEqual(query,{query:"metadata['org_id']:'org_fixture'",limit:1});
- for(const result of [{data:[{id:'sub_x',status:'active'}]},{data:[{id:'sub_x',status:'canceled'}]},{data:[],has_more:true}])await assert.rejects(assertNoExistingLiveSubscription({subscriptions:{search:async()=>result}},'org_fixture'),/ALREADY_SUBSCRIBED/);
+ await assertNoExistingLiveSubscription(stripe,'org_fixture');assert.deepEqual(query,{query:"metadata['org_id']:'org_fixture'",limit:100});
+ for(const data of [[{id:'sub_x',status:'canceled'}],[{status:'canceled'},{status:'incomplete_expired'}]])await assertNoExistingLiveSubscription({subscriptions:{search:async()=>({data,has_more:false})}},'org_fixture');
+ for(const result of [{data:[{id:'sub_x',status:'active'}]},{data:[{status:'canceled'},{status:'past_due'}]},{data:[{status:'trialing'}]},{data:[{status:'unpaid'}]},{data:[{}]},{data:[],has_more:true}])await assert.rejects(assertNoExistingLiveSubscription({subscriptions:{search:async()=>result}},'org_fixture'),/ALREADY_SUBSCRIBED/);
 });
 test('search failure or malformed result never allows checkout; no query injection',async()=>{
  for(const search of [async()=>{throw Error('provider');},async()=>({})])await assert.rejects(assertNoExistingLiveSubscription({subscriptions:{search}},'org_fixture'));
