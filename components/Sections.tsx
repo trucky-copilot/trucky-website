@@ -1,6 +1,7 @@
 "use client";
 
 import { PlanCheckoutButton } from "./PlanCheckoutButton";
+import { APP_URL } from "@/lib/app-url.mjs";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "./Icons";
 import { I18N, type Lang } from "@/lib/i18n";
@@ -707,7 +708,7 @@ export function FinalCTA({ lang, onOpenDemo }: { lang: Lang; onOpenDemo: () => v
               </div>
               <div className="fcta-mcta">
                 <span>{t.mail_cta}&nbsp;&nbsp;→</span>
-                <small>{t.mail_note} <b>trucky-ai.app</b></small>
+                <small>{t.mail_note} <b>{new URL(APP_URL).host}</b></small>
               </div>
             </div>
           </div>

@@ -3,7 +3,7 @@ import { useFlowLanguage } from "@/lib/useFlowLanguage";
 import { useEffect, useRef, useState } from "react";
 import { getSession, signIn } from "next-auth/react";
 type Org = { id: string; name: string; subscription_status?: string; billing_demo_enabled?: boolean };
-const APP_URL = "https://trucky-ai.app/";
+import { APP_URL } from "@/lib/app-url.mjs";
 const hasAccess = (org: Org) => ["trialing", "active"].includes(org.subscription_status || "");
 export default function Subscribe() {
   const t=useFlowLanguage();

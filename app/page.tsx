@@ -29,7 +29,9 @@ export default function HomePage() {
   // Hydrate persisted state after mount
   useEffect(() => {
     const queryLang = new URLSearchParams(window.location.search).get("lang");
-    const savedLang = (queryLang === "en" || queryLang === "es" ? queryLang : localStorage.getItem("trucky_lang")) as Lang | null;
+    const elegido = queryLang === "en" || queryLang === "es" ? queryLang : localStorage.getItem("trucky_lang");
+    // Sin idioma elegido: español si el navegador está en español; en cualquier otro caso, inglés.
+    const savedLang = (elegido === "en" || elegido === "es" ? elegido : navigator.language?.toLowerCase().startsWith("es") ? "es" : "en") as Lang;
     const savedTheme = localStorage.getItem("trucky_theme") as
       | "auto"
       | "light"
@@ -42,6 +44,11 @@ export default function HomePage() {
   useEffect(() => {
     localStorage.setItem("trucky_lang", lang);
     document.documentElement.lang = lang;
+    // Título y descripción de la pestaña en el idioma de la página.
+    document.title = lang === "en" ? "Trucky — Your copilot on the road" : "Trucky — Tu copiloto en la carretera";
+    document.querySelector('meta[name="description"]')?.setAttribute("content", lang === "en"
+      ? "AI Document Verifier. Reads your Rate Confirmations, catches errors, and warns you before you sign."
+      : "Verificador de Documentos con IA. Lee tus Rate Confirmations, detecta errores, y te avisa antes de firmar.");
   }, [lang]);
 
   useEffect(() => {
