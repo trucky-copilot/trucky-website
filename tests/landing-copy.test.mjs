@@ -65,10 +65,12 @@ for (const lang of ['es', 'en']) {
     assert.ok(footer.includes(lang === 'es' ? '>Producto</a>' : '>Product</a>'));
   });
 }
-test('Spanish is default and academy is between how-it-works and pricing', () => {
+test('language: Spanish browser opens in Spanish, any other in English, chosen language wins; academy between how-it-works and pricing', () => {
   const home = readFileSync('app/page.tsx', 'utf8');
   assert.ok(home.includes('useState<Lang>("es")'));
-  assert.ok(!home.includes('navigator.language'));
+  // Ticket de idioma (informe 21-dic): sin idioma elegido se detecta el navegador.
+  assert.ok(home.includes('navigator.language?.toLowerCase().startsWith("es") ? "es" : "en"'));
+  assert.ok(home.indexOf('localStorage.getItem("trucky_lang")') < home.indexOf('navigator.language'));
   assert.ok(home.indexOf('<HowItWorks') < home.indexOf('<Academies'));
   assert.ok(home.indexOf('<Academies') < home.indexOf('<Pricing'));
 });

@@ -1,4 +1,5 @@
 import {resumeAuditedTaxCheckout} from '@/lib/server/resume-tax-checkout.mjs';
+import {APP_URL} from '@/lib/app-url.mjs';
 import {correctedTaxPayload,safeTaxError} from '@/lib/server/customer-tax-recovery.mjs';
 import {academyProfile,prepareNativeAcademy,replaceLegacyAcademySession} from '@/lib/server/academy-native.mjs';
 import {resolveCheckoutTarget} from '@/lib/server/checkout-target.mjs';
@@ -129,7 +130,7 @@ export async function POST(req: NextRequest) {
       metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral, ...backendTag() },
       subscription_data: { metadata: { org_id: org.id, reservation_id: attempt.id, ...academyMetadata, ...referral, ...backendTag() } },
       expires_at: Math.floor(attempt.createdAt / 1000) + 1800,
-      success_url: "https://trucky-ai.app/",
+      success_url: APP_URL,
       cancel_url: `${origin}/#pricing`,
     });
     // Old requests remain immutable. Never create a second session on a mismatch.

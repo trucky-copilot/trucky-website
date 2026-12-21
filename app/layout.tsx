@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: "Trucky — Tu copiloto en la carretera",
   description:
     "Verificador de Documentos con IA. Lee tus Rate Confirmations, detecta errores, y te avisa antes de firmar.",
+  // Versiones en español e inglés de la misma página (hreflang).
+  metadataBase: new URL("https://www.trucky-ai.com"),
+  alternates: { languages: { es: "/?lang=es", en: "/?lang=en", "x-default": "/" } },
 };
 
 export default function RootLayout({

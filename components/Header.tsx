@@ -2,6 +2,7 @@
 
 
 import { AccountButton } from "./AccountButton";
+import { APP_URL } from "@/lib/app-url.mjs";
 import { useEffect, useRef, useState } from "react";
 import { Icon, Logo } from "./Icons";
 import { I18N, type Lang } from "@/lib/i18n";
@@ -123,7 +124,7 @@ export function Header({ lang, setLang, theme, setTheme, onOpenDemo }: Props) {
             <Icon name={isDark ? "sun" : "moon"} width={20} height={20} />
           </button>
           {/* Acceso directo a la aplicación: siempre visible. */}
-          <a className="btn nav-app-btn" href="https://trucky-ai.app/" target="_blank" rel="noopener noreferrer">
+          <a className="btn nav-app-btn" href={APP_URL} target="_blank" rel="noopener noreferrer">
             <img className="nav-app-logo" src="/logo-trucky-halcon.png" alt="" width={240} height={165} />
             <span className="nav-app-label">Trucky App</span>
           </a>

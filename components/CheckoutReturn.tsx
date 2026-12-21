@@ -1,6 +1,6 @@
 "use client";
 import {useEffect} from 'react';
-const APP_URL='https://trucky-ai.app/';
+import {APP_URL} from '@/lib/app-url.mjs';
 // Only navigation: access and subscription state are always checked by the app.
 export function CheckoutReturn({english=false}:{english?:boolean}){
  useEffect(()=>{window.location.replace(APP_URL);},[]);
