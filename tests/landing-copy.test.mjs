@@ -83,3 +83,5 @@ for (const lang of ['es','en']) {
     assert.ok(I18N[lang].academies.text.includes(lang==='es'?'1 mes gratis':'1 month free'));
   });
 }
+
+test('plan buttons do not promise a 30-day free trial that Stripe does not apply',()=>{const copy=readFileSync('lib/i18n.ts','utf8');assert.ok(!copy.includes('prueba gratis de 30 días'));assert.ok(!copy.includes('30-day free trial'));assert.ok(copy.includes('cta: "Empieza hoy"'));assert.ok(copy.includes('cta: "Start today"'));});

@@ -180,7 +180,7 @@ export const I18N = {
           annual: "$17",
           annual_total: "$204",
           gift: "",
-          cta: "Empieza tu prueba gratis de 30 días",
+          cta: "Empieza hoy",
           list_title: "Incluye",
           bullets: [
             "Copiloto de IA por cada empresa",
@@ -469,7 +469,7 @@ export const I18N = {
           annual: "$17",
           annual_total: "$204",
           gift: "",
-          cta: "Start your 30-day free trial",
+          cta: "Start today",
           list_title: "Includes",
           bullets: [
             "An AI co-pilot for every company",
